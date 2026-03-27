@@ -307,6 +307,168 @@ export function initVelocityTilt(selector: string) {
   });
 }
 
+// ── 3D PERSPECTIVE SCROLL ENTRIES ─────────────────────────────
+// Sections rotate from -15deg to 0 on X axis as they scroll in.
+// Gives an Apple-style "rising from depth" feeling.
+export function init3DScrollEntries(selector: string = ".section-3d") {
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  if (isMobile) {
+    initSectionReveal(selector);
+    return;
+  }
+
+  document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
+    const wrapper = el.parentElement;
+    if (wrapper) wrapper.style.perspective = "1200px";
+    el.style.transformOrigin = "top center";
+
+    gsap.fromTo(
+      el,
+      { opacity: 0, rotateX: -18, y: 60, scale: 0.96 },
+      {
+        opacity: 1,
+        rotateX: 0,
+        y: 0,
+        scale: 1,
+        duration: 1.1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 87%",
+          once: true,
+        },
+      }
+    );
+  });
+}
+
+// ── 3D PARALLAX LAYERS — multiple translateZ depths ─────────────
+// Assign data-depth="0.1..1.0" on elements for Z-axis parallax
+export function init3DParallaxLayers() {
+  document.querySelectorAll<HTMLElement>("[data-depth]").forEach((el) => {
+    const depth = parseFloat(el.dataset.depth || "0.3");
+    const parent = el.closest<HTMLElement>(".parallax-scene");
+    if (!parent) return;
+
+    parent.style.perspective = "1000px";
+
+    gsap.to(el, {
+      z: depth * 120,
+      ease: "none",
+      scrollTrigger: {
+        trigger: parent,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 1.5,
+      },
+    });
+  });
+}
+
+// ── 3D CARD FLIP-IN — cards rotate in from the side ─────────────
+export function init3DCardFlipIn(selector: string) {
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  if (isMobile) return;
+
+  document.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
+    if (el.parentElement) el.parentElement.style.perspective = "1000px";
+    gsap.fromTo(
+      el,
+      { opacity: 0, rotateY: i % 2 === 0 ? -25 : 25, z: -80 },
+      {
+        opacity: 1,
+        rotateY: 0,
+        z: 0,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 88%",
+          once: true,
+        },
+      }
+    );
+  });
+}
+
+// ── 3D IMAGE PARALLAX — image tilts and scales on scroll ─────────
+export function init3DImageScroll(selector: string) {
+  document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
+    gsap.fromTo(
+      el,
+      { rotateX: 8, scale: 1.06, filter: "brightness(0.75)" },
+      {
+        rotateX: 0,
+        scale: 1,
+        filter: "brightness(1)",
+        ease: "none",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 85%",
+          end: "bottom 20%",
+          scrub: 1.8,
+        },
+      }
+    );
+  });
+}
+
+// ── 3D HERO DEPTH — hero text retreats into Z on scroll ─────────
+export function initHero3DDepth() {
+  const hero = document.querySelector<HTMLElement>(".hero");
+  const h1 = document.querySelector<HTMLElement>(".hero h1");
+  const tag = document.querySelector<HTMLElement>(".hero-tag");
+  const p = document.querySelector<HTMLElement>(".hero p");
+  const btns = document.querySelector<HTMLElement>(".hero-btns");
+  if (!hero) return;
+
+  hero.style.perspective = "900px";
+
+  [h1, tag, p, btns].forEach((el, i) => {
+    if (!el) return;
+    el.style.transformOrigin = "center bottom";
+    gsap.to(el, {
+      z: -(i + 1) * 28,
+      opacity: 0,
+      ease: "none",
+      scrollTrigger: {
+        trigger: hero,
+        start: "10% top",
+        end: "75% top",
+        scrub: 1.2,
+      },
+    });
+  });
+}
+
+// ── 3D STAT BOXES — float in with perspective ───────────────────
+export function init3DStatBoxes(selector: string = ".brand-stat") {
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  if (isMobile) return;
+
+  document.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
+    gsap.fromTo(
+      el,
+      { opacity: 0, z: -60, y: 30, rotateX: -12 },
+      {
+        opacity: 1,
+        z: 0,
+        y: 0,
+        rotateX: 0,
+        duration: 0.8,
+        delay: i * 0.1,
+        ease: "back.out(1.4)",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 88%",
+          once: true,
+        },
+      }
+    );
+    if (el.parentElement) el.parentElement.style.perspective = "800px";
+  });
+}
+
 // ── REFRESH / KILL
 export function refreshScrollTriggers() { ScrollTrigger.refresh(); }
 export function killAllScrollTriggers() { ScrollTrigger.getAll().forEach((st) => st.kill()); }
