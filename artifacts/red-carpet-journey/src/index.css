@@ -1709,6 +1709,204 @@ footer {
 
 .footer-bottom .tgi em { color: var(--red); font-style: normal; }
 
+/* ── BRAND STATS ── */
+.brand-stats {
+  display: flex;
+  gap: 36px;
+  margin: 28px 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.brand-stat span:first-child {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  color: var(--red);
+  line-height: 1;
+  font-weight: 300;
+}
+
+.brand-stat span:last-child {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+/* ── MANIFESTO STICKY SECTION ── */
+.manifesto-section {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.manifesto-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.manifesto-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  filter: grayscale(60%);
+}
+
+.manifesto-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+.manifesto-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+  gap: 60px;
+  z-index: 2;
+  will-change: opacity, transform;
+}
+
+.manifesto-num {
+  font-family: var(--font-serif);
+  font-size: clamp(100px, 14vw, 180px);
+  font-weight: 300;
+  color: rgba(200,16,46,0.14);
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.manifesto-content h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(52px, 7vw, 96px);
+  font-weight: 300;
+  color: #FFFFFF;
+  line-height: 1.05;
+  margin-bottom: 22px;
+  letter-spacing: -0.02em;
+}
+
+.manifesto-content p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: rgba(255,255,255,0.6);
+  max-width: 540px;
+}
+
+/* ── HORIZONTAL SCROLL SECTION ── */
+.h-scroll-wrap {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-dark);
+  will-change: transform;
+}
+
+.dark .h-scroll-wrap { background: #000; }
+
+.h-scroll-label {
+  position: absolute;
+  top: 52px;
+  left: 60px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.h-scroll-label .section-title { color: #FFFFFF; }
+
+.h-scroll-track {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 100%;
+  padding: 0 60px;
+  width: max-content;
+  will-change: transform;
+  padding-top: 160px;
+}
+
+.h-tour-card {
+  position: relative;
+  width: 320px;
+  height: 520px;
+  flex-shrink: 0;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.5s ease;
+}
+
+.h-tour-card:hover { transform: scale(1.03); }
+
+.h-tour-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+  will-change: transform;
+}
+
+.h-tour-card:hover img { transform: scale(1.08); }
+
+.h-tour-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.05) 50%, transparent 100%);
+}
+
+.h-tour-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 28px 24px;
+}
+
+.h-tour-cat {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.h-tour-content h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: #FFFFFF;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.h-tour-dest {
+  font-size: 11px;
+  color: rgba(255,255,255,0.48);
+  margin-bottom: 12px;
+}
+
+.h-tour-price {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--red);
+}
+
 /* ── SCROLL-REVEAL ELEMENTS ── */
 .reveal {
   opacity: 0;
@@ -1775,6 +1973,35 @@ footer {
   .contact-layout { padding: 60px 20px; }
   .hero-scroll { left: 20px; }
   .back-btn { padding: 16px 20px; }
+  /* ── MANIFESTO MOBILE ── */
+  .manifesto-panel { flex-direction: column; gap: 20px; padding: 0 24px; text-align: center; }
+  .manifesto-num { font-size: 80px; }
+  .manifesto-content h2 { font-size: 44px; }
+  /* ── H-SCROLL MOBILE: disable pinning, show as vertical list ── */
+  .h-scroll-wrap { height: auto; overflow: visible; }
+  .h-scroll-track { flex-direction: column; width: 100%; padding: 20px; gap: 16px; }
+  .h-tour-card { width: 100%; height: 360px; }
+  .h-scroll-label { position: static; padding: 40px 20px 0; }
+  /* ── BRAND STATS ── */
+  .brand-stats { flex-wrap: wrap; gap: 20px; }
+}
+
+/* ── CURSOR GLOW (desktop only) ── */
+@media (pointer: fine) {
+  .btn-primary, .nav-cta {
+    box-shadow: 0 0 0 0 rgba(200,16,46,0);
+    transition: all 0.25s, box-shadow 0.35s;
+  }
+  .btn-primary:hover, .nav-cta:hover {
+    box-shadow: 0 8px 32px rgba(200,16,46,0.5), 0 0 0 1px rgba(200,16,46,0.2);
+  }
+  .tour-card, .celeb-profile-card, .h-tour-card {
+    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.45s;
+  }
+  .tour-card:hover, .celeb-profile-card:hover {
+    box-shadow: 0 28px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(200,16,46,0.08);
+    transform: translateY(-6px) scale(1.01);
+  }
 }
 
 /* ── PERFORMANCE: GPU COMPOSITING HINTS ── */

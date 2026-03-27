@@ -1,0 +1,229 @@
+READ CAREFULLY — THIS IS A STRICT TRANSFORMATION TASK
+
+You are NOT upgrading styles.
+
+You are transforming this website into a cinematic, scroll-driven, immersive experience similar to Apple product pages.
+
+❗ HARD RULES (NON-NEGOTIABLE)
+
+DO NOT:
+
+Modify ANY text content
+Change ANY HTML structure
+Rename/remove ANY IDs or classes used in logic
+Break existing JavaScript functionality
+
+YOU MAY:
+
+Add wrappers, overlays, containers (without breaking structure)
+Add CSS, animations, and external libraries
+Enhance visuals and interaction layers ONLY
+🎯 PRIMARY OBJECTIVE
+
+Turn this static website into a:
+
+👉 High-end cinematic storytelling experience driven by scroll
+
+NOT a normal website
+NOT a simple animation upgrade
+
+It must feel like:
+
+Apple product pages
+Premium immersive landing pages
+Interactive visual storytelling
+⚠️ MANDATORY FEATURES (DO ALL — NO EXCEPTIONS)
+1. 🚀 SMOOTH SCROLL ENGINE
+
+You MUST implement:
+
+Lenis OR Locomotive Scroll (preferred Lenis)
+Inertia-based smooth scrolling
+Remove default browser scroll feel
+2. 🎬 SCROLL-DRIVEN TIMELINE (GSAP REQUIRED)
+
+Use:
+
+GSAP
+ScrollTrigger
+
+Create a MASTER SCROLL TIMELINE
+
+As user scrolls:
+
+Animations are tied to scroll position (NOT time-based)
+3. 🧠 CINEMATIC SECTION BEHAVIOR
+
+Each section MUST:
+
+Fill 100vh
+Animate in with:
+opacity fade
+translate (Y or X)
+slight scale
+Use staggered animations for children
+4. 🧩 PARALLAX + DEPTH SYSTEM
+
+Implement depth:
+
+Background moves slower
+Foreground moves faster
+Elements shift at different speeds
+
+Use:
+
+transform: translateY()
+
+ScrollTrigger scrub REQUIRED
+
+5. 🎥 SCROLL-CONTROLLED VIDEO / CANVAS (CRITICAL)
+
+This is where your previous result FAILED — fix it here.
+
+You MUST implement ONE of:
+
+OPTION A (Preferred):
+
+Background video
+Controlled via scroll (playback tied to scroll position)
+
+OPTION B:
+
+Canvas frame-by-frame animation
+Image sequence tied to scroll progress
+
+Behavior:
+
+Scrolling forward → video progresses
+Scrolling backward → video reverses
+
+NO autoplay loops — MUST be scroll-controlled
+
+6. 🧊 FLOATING 3D OBJECT (Three.js REQUIRED)
+
+Add a lightweight 3D object:
+
+Abstract shape / sphere / model
+Floating in hero or section
+
+Animate with scroll:
+
+rotation
+position shift
+subtle depth movement
+
+IMPORTANT:
+
+Reduce/remove on mobile
+7. ✨ TEXT REVEAL ANIMATIONS
+
+Implement:
+
+Split text (lines or words)
+Animate:
+opacity
+translateY
+stagger
+
+Use GSAP SplitText or manual splitting
+
+8. 🧭 STICKY + OVERLAPPING SECTIONS
+
+Add:
+
+Sticky sections
+Content that overlaps during scroll
+Pin sections using ScrollTrigger
+9. 🌌 PREMIUM VISUAL DESIGN
+
+Apply:
+
+Glassmorphism (blur + transparency)
+Soft shadows
+Gradient backgrounds
+Glow effects
+
+Typography:
+
+Inter or Poppins ONLY
+Strong hierarchy
+
+Default theme:
+👉 DARK MODE
+
+10. 🧲 MICRO-INTERACTIONS
+
+Buttons:
+
+Glow on hover
+Smooth scale
+
+Cards:
+
+Lift on hover
+Soft shadow expansion
+11. 📊 SCROLL PROGRESS INDICATOR
+
+Add:
+
+Thin progress bar (top of page)
+Updates based on scroll position
+12. ⏳ LOADING SCREEN (REQUIRED)
+
+Before page loads:
+
+Show animated loader
+Smooth transition into site
+13. 📱 RESPONSIVE RULES
+
+Mobile:
+
+Disable heavy 3D
+Reduce motion intensity
+Keep smooth scrolling
+⚡ PERFORMANCE RULES
+Use transform and opacity ONLY for animations
+Use will-change
+Lazy load images/videos
+Keep FPS smooth
+🧱 CODE STRUCTURE
+
+Separate clearly:
+
+animations.js → ALL GSAP logic
+styles.css → UI system
+three.js setup (modular)
+
+Comment sections clearly:
+
+// HERO SCROLL ANIMATION
+// VIDEO SCROLL CONTROL
+// PARALLAX EFFECT
+❌ WHAT IS NOT ACCEPTABLE
+
+DO NOT:
+
+Just add fade-in animations
+Use basic CSS transitions only
+Leave scroll behavior default
+Add autoplay background video
+Ignore scroll-based control
+
+If result looks like a “template website” → it is WRONG
+
+✅ FINAL RESULT MUST FEEL LIKE:
+Interactive storytelling
+Depth, motion, immersion
+Scroll = control mechanism
+Cinematic transitions
+🔥 FINAL INSTRUCTION
+
+Do NOT give a minimal solution.
+
+Push animations, depth, and interaction to a premium level.
+
+
+
+
+
+in this current prommpt force more and tell him to add the switcher between dark and light theme prefectly without any messup on coloring of text got it and force more to do the advanced more advanced and premium animation got it 

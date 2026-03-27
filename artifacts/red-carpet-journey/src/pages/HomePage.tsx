@@ -1,7 +1,19 @@
+// HOME PAGE — cinematic scroll-driven experience
 import { useEffect, useRef } from "react";
 import { type PageId, type ArtistSlug } from "@/App";
 import ThreeCanvas from "@/components/ThreeCanvas";
-import { initHeroParallax, initSectionReveal, staggerReveal, initTourCards } from "@/lib/gsapAnimations";
+import ScrollCanvas from "@/components/ScrollCanvas";
+import {
+  initHeroParallax,
+  initSectionReveal,
+  staggerReveal,
+  initTourCards,
+  initBrandStatement,
+  initNavScroll,
+  initVelocityTilt,
+  gsap,
+  ScrollTrigger,
+} from "@/lib/gsapAnimations";
 
 interface Props {
   showPage: (id: PageId) => void;
@@ -14,28 +26,144 @@ const CELEB_CARDS = [
   { slug: "leila" as ArtistSlug, seed: "rcj-c3", name: "Leila Navarro", type: "Actress" },
   { slug: "amara" as ArtistSlug, seed: "rcj-c4", name: "Amara Diallo", type: "Fashion Icon" },
   { slug: "james" as ArtistSlug, seed: "rcj-c5", name: "James O'Brien", type: "Athlete" },
-  { slug: "marco" as ArtistSlug, seed: "rcj-c6", name: "Carlos Vega", type: "Film Director" },
-  { slug: "sofia" as ArtistSlug, seed: "rcj-c7", name: "Kenji Tanaka", type: "Chef" },
+  { slug: "carlos" as ArtistSlug, seed: "rcj-c6", name: "Carlos Vega", type: "Film Director" },
+  { slug: "marco" as ArtistSlug, seed: "rcj-c7", name: "Kenji Tanaka", type: "Chef" },
   { slug: "amara" as ArtistSlug, seed: "rcj-c8", name: "Isabella Cruz", type: "Influencer" },
 ];
 
+const TOUR_H_CARDS = [
+  { seed: "rcj-venice", title: "Venice Through a Culinary Lens", dest: "Venice, Italy", price: "$12,500", cat: "Culinary" },
+  { seed: "rcj-greece", title: "Santorini Sunset Sessions", dest: "Santorini, Greece", price: "$18,900", cat: "Music & Arts" },
+  { seed: "rcj-tokyo", title: "Tokyo Fashion Week Access", dest: "Tokyo, Japan", price: "$24,000", cat: "Fashion" },
+  { seed: "rcj-morocco", title: "Morocco: A Filmmaker's Eye", dest: "Marrakech, Morocco", price: "$9,800", cat: "Film & Arts" },
+  { seed: "rcj-alps", title: "Swiss Alps Retreat", dest: "Swiss Alps, CH", price: "$16,500", cat: "Adventure" },
+  { seed: "rcj-nola", title: "New Orleans Soul Immersion", dest: "New Orleans, USA", price: "$8,500", cat: "Music & Arts" },
+];
+
+const MANIFESTO_LINES = [
+  { num: "01", title: "Access", body: "Front doors that never open for tourists. Private ateliers, clifftop residences, after-hours museums." },
+  { num: "02", title: "Presence", body: "Not just near fame — beside it. Your celebrity host is your guide, your dinner companion, your storyteller." },
+  { num: "03", title: "Craft", body: "20 years of global operations behind every booking. Nothing is left to chance. Everything is left to wonder." },
+];
+
 export default function HomePage({ showPage, showArtist }: Props) {
-  const heroScrollRef = useRef<HTMLDivElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
+  const manifestoRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => {
+      // HERO SCROLL ANIMATION
       initHeroParallax(".hero-bg-img", ".hero-content");
+
+      // NAV HIDE/SHOW
+      initNavScroll();
+
+      // SECTION REVEALS
       initSectionReveal(".reveal");
+
+      // STAGGER TOUR CARDS
       staggerReveal(".tours-grid", ".tour-card");
       initTourCards();
-    }, 100);
 
-    return () => clearTimeout(timer);
+      // BRAND STATEMENT PARALLAX + DEPTH
+      initBrandStatement();
+
+      // VELOCITY TILT on tour cards
+      initVelocityTilt(".tour-card");
+
+      // ── MANIFESTO STICKY SECTION ──────────────────────────────
+      // Each panel fades in/out while section is pinned
+      const manifesto = document.querySelector<HTMLElement>(".manifesto-section");
+      const panels = document.querySelectorAll<HTMLElement>(".manifesto-panel");
+
+      if (manifesto && panels.length) {
+        const totalHeight = window.innerHeight * (panels.length + 1);
+
+        ScrollTrigger.create({
+          trigger: manifesto,
+          start: "top top",
+          end: `+=${totalHeight}`,
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+        });
+
+        panels.forEach((panel, i) => {
+          gsap.fromTo(
+            panel,
+            { opacity: 0, y: 60 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.001,
+              ease: "none",
+              scrollTrigger: {
+                trigger: manifesto,
+                start: `top+=${i * window.innerHeight * 0.85} top`,
+                end: `top+=${(i + 1) * window.innerHeight * 0.85} top`,
+                scrub: 0.5,
+                toggleActions: "play reverse play reverse",
+              },
+            }
+          );
+        });
+      }
+
+      // ── HORIZONTAL SCROLL — tours ─────────────────────────────
+      const hWrap = document.querySelector<HTMLElement>(".h-scroll-wrap");
+      const hTrack = document.querySelector<HTMLElement>(".h-scroll-track");
+      if (hWrap && hTrack) {
+        const scrollDist = hTrack.scrollWidth - window.innerWidth + 120;
+        if (scrollDist > 0) {
+          gsap.to(hTrack, {
+            x: -scrollDist,
+            ease: "none",
+            scrollTrigger: {
+              trigger: hWrap,
+              start: "top top",
+              end: () => `+=${scrollDist}`,
+              scrub: 1.2,
+              pin: true,
+              anticipatePin: 1,
+            },
+          });
+        }
+      }
+
+      // ── STATS COUNTER ANIMATION ───────────────────────────────
+      document.querySelectorAll<HTMLElement>(".count-up").forEach((el) => {
+        const end = parseInt(el.dataset.end || "0", 10);
+        const suffix = el.dataset.suffix || "";
+        const obj = { val: 0 };
+        gsap.fromTo(obj, { val: 0 }, {
+          val: end,
+          duration: 2.2,
+          ease: "power2.out",
+          onUpdate() { el.textContent = Math.round(obj.val) + suffix; },
+          scrollTrigger: { trigger: el, start: "top 85%", once: true },
+        });
+      });
+
+      // ── CELEB CARDS STAGGER ───────────────────────────────────
+      const celebCards = document.querySelectorAll<HTMLElement>(".celeb-card");
+      gsap.fromTo(celebCards, { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.05, scrollTrigger: { trigger: ".celeb-track-wrap", start: "top 85%", once: true } });
+
+      // ── NEWSLETTER REVEAL ─────────────────────────────────────
+      gsap.fromTo(".newsletter h2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".newsletter", start: "top 80%", once: true } });
+      gsap.fromTo(".newsletter-form", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, delay: 0.3, ease: "power3.out", scrollTrigger: { trigger: ".newsletter", start: "top 80%", once: true } });
+
+    }, 150);
+
+    return () => {
+      clearTimeout(timer);
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+    };
   }, []);
 
   return (
-    <>
-      {/* ── HERO ── */}
+    <div ref={pageRef}>
+
+      {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="hero" id="hero-section">
         <img
           className="hero-bg-img"
@@ -44,7 +172,13 @@ export default function HomePage({ showPage, showArtist }: Props) {
           loading="eager"
         />
         <div className="hero-overlay" />
+
+        {/* SCROLL-CONTROLLED CANVAS — tied to scroll position */}
+        <ScrollCanvas />
+
+        {/* THREE.JS 3D OBJECT */}
         <ThreeCanvas />
+
         <div className="hero-content">
           <div className="hero-tag">
             <div className="hero-tag-line" />
@@ -66,13 +200,14 @@ export default function HomePage({ showPage, showArtist }: Props) {
             </button>
           </div>
         </div>
-        <div className="hero-scroll" ref={heroScrollRef}>
+
+        <div className="hero-scroll">
           <div className="hero-scroll-line" />
           <span>Scroll</span>
         </div>
       </section>
 
-      {/* ── BRAND STATEMENT ── */}
+      {/* ── BRAND STATEMENT ──────────────────────────────────── */}
       <section className="brand-statement reveal">
         <div className="brand-statement-text">
           <h2>
@@ -84,6 +219,20 @@ export default function HomePage({ showPage, showArtist }: Props) {
           <p>
             Born from TGI Tours' 20+ years of Mediterranean and global expertise, we bring you unparalleled access to destinations and personalities that most can only dream of.
           </p>
+          <div className="brand-stats">
+            <div className="brand-stat">
+              <span className="count-up" data-end="40" data-suffix="+">40+</span>
+              <span>Celebrity Partners</span>
+            </div>
+            <div className="brand-stat">
+              <span className="count-up" data-end="60" data-suffix="+">60+</span>
+              <span>Destinations</span>
+            </div>
+            <div className="brand-stat">
+              <span className="count-up" data-end="20" data-suffix="+">20+</span>
+              <span>Years of Excellence</span>
+            </div>
+          </div>
           <button className="btn-primary" onClick={() => showPage("about")} style={{ marginTop: 14 }}>
             Our Story
           </button>
@@ -101,64 +250,46 @@ export default function HomePage({ showPage, showArtist }: Props) {
         </div>
       </section>
 
-      {/* ── FEATURED EXPERIENCES ── */}
-      <section className="featured-exp">
-        <div className="section-header reveal">
+      {/* ── MANIFESTO STICKY SECTION (PINNED) ───────────────── */}
+      <section className="manifesto-section">
+        <div className="manifesto-bg">
+          <img src="https://picsum.photos/seed/rcj-manifesto/1600/900" alt="" aria-hidden />
+          <div className="manifesto-bg-overlay" />
+        </div>
+        {MANIFESTO_LINES.map((item, i) => (
+          <div key={i} className="manifesto-panel" style={{ opacity: i === 0 ? 1 : 0 }}>
+            <div className="manifesto-num">{item.num}</div>
+            <div className="manifesto-content">
+              <h2>{item.title}</h2>
+              <p>{item.body}</p>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* ── HORIZONTAL SCROLL — TOURS ────────────────────────── */}
+      <section className="h-scroll-wrap">
+        <div className="h-scroll-label">
           <div className="section-tag"><span>Curated Experiences</span></div>
-          <h2 className="section-title">Featured <em>Journeys</em></h2>
-          <p className="section-sub">
-            Each experience is meticulously crafted with our celebrity partners to offer intimate, unforgettable access to the world's finest destinations.
-          </p>
+          <h2 className="section-title">Swipe Through <em>Journeys</em></h2>
         </div>
-        <div className="tours-grid">
-          <div className="tour-card" onClick={() => showPage("tours")}>
-            <img src="https://picsum.photos/seed/rcj-venice/800/700" alt="Venice" loading="lazy" />
-            <div className="tour-card-overlay" />
-            <div className="tour-card-content">
-              <div className="tour-card-cat">Chef's Edition</div>
-              <h3>Venice Through a Culinary Lens</h3>
-              <div className="tour-card-dest">📍 Venice, Italy · 8 Days</div>
-              <div className="tour-card-footer">
-                <div className="tour-card-price"><small>From</small>$12,500</div>
-                <button className="tour-card-btn">View Tour</button>
+        <div className="h-scroll-track">
+          {TOUR_H_CARDS.map((tour, i) => (
+            <div key={i} className="h-tour-card" onClick={() => showPage("tours")}>
+              <img src={`https://picsum.photos/seed/${tour.seed}/600/700`} alt={tour.title} loading="lazy" />
+              <div className="h-tour-overlay" />
+              <div className="h-tour-content">
+                <div className="h-tour-cat">{tour.cat}</div>
+                <h3>{tour.title}</h3>
+                <div className="h-tour-dest">📍 {tour.dest}</div>
+                <div className="h-tour-price">From {tour.price}</div>
               </div>
             </div>
-          </div>
-          <div className="tour-card" onClick={() => showPage("tours")}>
-            <img src="https://picsum.photos/seed/rcj-greece/800/700" alt="Santorini" loading="lazy" />
-            <div className="tour-card-overlay" />
-            <div className="tour-card-content">
-              <div className="tour-card-cat">Music & Culture</div>
-              <h3>Santorini Sunset Sessions</h3>
-              <div className="tour-card-dest">📍 Santorini, Greece · 6 Days</div>
-              <div className="tour-card-footer">
-                <div className="tour-card-price"><small>From</small>$18,900</div>
-                <button className="tour-card-btn">View Tour</button>
-              </div>
-            </div>
-          </div>
-          <div className="tour-card" onClick={() => showPage("tours")}>
-            <img src="https://picsum.photos/seed/rcj-tokyo/800/700" alt="Tokyo" loading="lazy" />
-            <div className="tour-card-overlay" />
-            <div className="tour-card-content">
-              <div className="tour-card-cat">Fashion & Style</div>
-              <h3>Tokyo Fashion Week Access</h3>
-              <div className="tour-card-dest">📍 Tokyo, Japan · 7 Days</div>
-              <div className="tour-card-footer">
-                <div className="tour-card-price"><small>From</small>$24,000</div>
-                <button className="tour-card-btn">View Tour</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div style={{ textAlign: "center", marginTop: 44 }}>
-          <button className="btn-primary" onClick={() => showPage("tours")}>
-            View All Experiences
-          </button>
+          ))}
         </div>
       </section>
 
-      {/* ── CELEBRITY SCROLL ── */}
+      {/* ── CELEBRITY SCROLL TRACK ───────────────────────────── */}
       <section className="celebs-scroll-section">
         <div className="section-header reveal">
           <div className="section-tag"><span style={{ color: "var(--gold-light)" }}>Our Partners</span></div>
@@ -170,7 +301,7 @@ export default function HomePage({ showPage, showArtist }: Props) {
         <CelebTrack cards={[...CELEB_CARDS, ...CELEB_CARDS]} showArtist={showArtist} />
       </section>
 
-      {/* ── HOW IT WORKS ── */}
+      {/* ── HOW IT WORKS ─────────────────────────────────────── */}
       <section className="how-it-works">
         <div className="section-header reveal">
           <div className="section-tag"><span>The Process</span></div>
@@ -198,18 +329,18 @@ export default function HomePage({ showPage, showArtist }: Props) {
         </div>
       </section>
 
-      {/* ── PRESS ── */}
+      {/* ── PRESS ────────────────────────────────────────────── */}
       <section className="press-section reveal">
         <div className="press-label">As Featured In</div>
         <div className="press-logos">
-          {["Condé Nast", "Vogue", "Forbes", "Time", "The Times", "Harper's"].map(p => (
+          {["Condé Nast", "Vogue", "Forbes", "Time", "The Times", "Harper's"].map((p) => (
             <div key={p} className="press-logo">{p}</div>
           ))}
         </div>
       </section>
 
-      {/* ── NEWSLETTER ── */}
-      <section className="newsletter reveal">
+      {/* ── NEWSLETTER ───────────────────────────────────────── */}
+      <section className="newsletter">
         <h2>Join the <em>Inner Circle</em></h2>
         <p>Exclusive access to new releases, celebrity announcements, and early booking privileges.</p>
         <div className="newsletter-form">
@@ -217,10 +348,11 @@ export default function HomePage({ showPage, showArtist }: Props) {
           <button>Subscribe</button>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
+// ── CELEBRITY AUTO-SCROLL TRACK ─────────────────────────────
 function CelebTrack({
   cards,
   showArtist,
@@ -249,10 +381,8 @@ function CelebTrack({
     }
 
     const id = requestAnimationFrame(animate);
-
     const onEnter = () => { paused = true; };
     const onLeave = () => { paused = false; };
-
     track.addEventListener("mouseenter", onEnter);
     track.addEventListener("mouseleave", onLeave);
 
