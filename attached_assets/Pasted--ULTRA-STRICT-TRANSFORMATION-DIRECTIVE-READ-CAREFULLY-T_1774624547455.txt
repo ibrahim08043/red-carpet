@@ -1,0 +1,374 @@
+
+
+# 🚨 ULTRA-STRICT TRANSFORMATION DIRECTIVE (READ CAREFULLY)
+
+This is **NOT a redesign**
+This is **NOT a styling upgrade**
+
+This is a **FULL CINEMATIC TRANSFORMATION TASK**
+
+You are converting an existing website into a:
+
+# 🎬 SCROLL-DRIVEN, CINEMATIC, APPLE-LEVEL EXPERIENCE
+
+---
+
+# ❗ HARD RULES (ABSOLUTE — NO EXCEPTIONS)
+
+### 🚫 YOU MUST NOT:
+
+* Modify **ANY existing text content**
+* Change **ANY HTML structure**
+* Rename/remove **ANY IDs or classes**
+* Break **ANY existing JavaScript functionality**
+
+---
+
+### ✅ YOU MAY:
+
+* Add wrappers, overlays, containers (WITHOUT breaking structure)
+* Add CSS, JS, and animation libraries
+* Layer visuals ON TOP of existing UI
+
+---
+
+# 🎯 CORE OBJECTIVE
+
+Transform the site into:
+
+👉 A **premium cinematic storytelling experience**
+👉 Fully **scroll-driven**
+👉 With **depth, motion, and immersion**
+
+---
+
+# ⚠️ MANDATORY FEATURES (ALL REQUIRED — NO SKIPPING)
+
+---
+
+## 1. 🚀 ADVANCED SMOOTH SCROLL ENGINE
+
+You MUST implement:
+
+* ✅ **Lenis (PREFERRED — no exceptions unless justified)**
+* Inertia-based smooth scrolling
+* Completely override default browser scroll behavior
+
+💡 Scrolling must feel:
+
+* Fluid
+* Weighted
+* Cinematic
+
+---
+
+## 2. 🎬 MASTER SCROLL TIMELINE (GSAP REQUIRED)
+
+Use:
+
+* GSAP
+* ScrollTrigger
+
+You MUST:
+
+* Create a **MASTER timeline controlling the entire page**
+* Every animation MUST be tied to scroll position (scrubbed)
+* NO time-based animations unless micro-interactions
+
+---
+
+## 3. 🧠 CINEMATIC SECTION SYSTEM
+
+Each section MUST:
+
+* Occupy **100vh**
+* Animate with:
+
+  * opacity fade
+  * translate (Y/X)
+  * scale (subtle zoom)
+* Include **staggered child animations**
+
+💡 Sections should feel like **scenes**, not blocks
+
+---
+
+## 4. 🧩 PARALLAX + DEPTH ENGINE
+
+You MUST create:
+
+* Multi-layer depth system:
+
+  * Background → slow movement
+  * Midground → medium
+  * Foreground → fast
+
+Use:
+
+* `transform: translateY()`
+* ScrollTrigger with `scrub: true`
+
+💡 Must feel **3D and immersive**, NOT flat
+
+---
+
+## 5. 🎥 SCROLL-CONTROLLED VIDEO / CANVAS (CRITICAL — NO FAILURE ALLOWED)
+
+⚠️ THIS IS WHERE MOST FAIL — DO IT PROPERLY
+
+You MUST implement ONE:
+
+### ✅ OPTION A (PREFERRED):
+
+* Scroll-controlled **video playback**
+* Scroll forward → video moves forward
+* Scroll backward → video reverses
+
+### ✅ OPTION B:
+
+* Frame-by-frame **canvas animation tied to scroll**
+
+🚫 STRICTLY FORBIDDEN:
+
+* Autoplay videos
+* Looping backgrounds
+* Time-based playback
+
+---
+
+## 6. 🧊 FLOATING 3D OBJECT (Three.js REQUIRED)
+
+You MUST include:
+
+* A **floating 3D object** (sphere / abstract / minimal model)
+
+Animate with scroll:
+
+* Rotation
+* Position shift
+* Depth movement
+
+📱 Mobile:
+
+* Reduce or disable intelligently
+
+---
+
+## 7. ✨ ADVANCED TEXT REVEAL SYSTEM
+
+You MUST:
+
+* Split text (lines/words)
+* Animate:
+
+  * opacity
+  * translateY
+  * stagger timing
+
+Use:
+
+* GSAP SplitText OR manual splitting
+
+💡 Text should feel **alive and cinematic**
+
+---
+
+## 8. 🧭 STICKY + OVERLAPPING SCENES
+
+You MUST:
+
+* Pin sections using ScrollTrigger
+* Create overlapping transitions between sections
+* Use layered storytelling (foreground over background)
+
+---
+
+## 9. 🌌 PREMIUM VISUAL DESIGN SYSTEM (MANDATORY DARK MODE BASE)
+
+### Base Theme:
+
+👉 DARK MODE FIRST
+
+Include:
+
+* Glassmorphism (blur + transparency)
+* Soft shadows
+* Glow effects
+* Gradient depth backgrounds
+
+Typography:
+
+* ONLY:
+
+  * Inter
+  * Poppins
+
+---
+
+## 10. 🌗 PERFECT DARK / LIGHT THEME SWITCHER (NEW — STRICT)
+
+⚠️ THIS MUST BE IMPLEMENTED PERFECTLY
+
+You MUST:
+
+* Add a **theme toggle (dark ↔ light)**
+* Ensure:
+
+  * ZERO contrast issues
+  * ZERO readability problems
+  * ZERO broken colors
+
+### REQUIREMENTS:
+
+* Use **CSS variables (tokens)**
+
+* Define full system:
+
+  * background
+  * text
+  * muted text
+  * borders
+  * cards
+  * highlights
+
+* Both themes must be:
+
+  * Visually premium
+  * Fully consistent
+  * Fully readable
+
+💡 No “half-working” theme allowed
+💡 No mismatched colors allowed
+💡 No flickering or transition bugs
+
+---
+
+## 11. 🧲 MICRO-INTERACTIONS (HIGH-END)
+
+### Buttons:
+
+* Glow on hover
+* Smooth scale
+* Magnetic feel (optional)
+
+### Cards:
+
+* Lift on hover
+* Shadow expansion
+* Subtle tilt (optional)
+
+---
+
+## 12. 📊 SCROLL PROGRESS INDICATOR
+
+You MUST add:
+
+* Thin progress bar at top
+* Synced to scroll position
+
+---
+
+## 13. ⏳ CINEMATIC LOADER (REQUIRED)
+
+Before site loads:
+
+* Show animated loader
+* Smooth transition into experience
+
+💡 Must feel premium, not generic
+
+---
+
+## 14. 📱 RESPONSIVE OPTIMIZATION
+
+Mobile MUST:
+
+* Keep smooth scrolling
+* Reduce animation intensity
+* Disable heavy Three.js if needed
+* Maintain performance
+
+---
+
+# ⚡ PERFORMANCE RULES (STRICT)
+
+* Use ONLY:
+
+  * transform
+  * opacity
+
+* Use:
+
+  * `will-change`
+  * Lazy loading (images/videos)
+
+💡 Must maintain **high FPS at all times**
+
+---
+
+# 🧱 CODE STRUCTURE (MANDATORY)
+
+Organize cleanly:
+
+### animations.js
+
+* ALL GSAP + ScrollTrigger logic
+
+### styles.css
+
+* Full design system (themes, layout, effects)
+
+### three.js module
+
+* 3D object setup
+
+---
+
+### COMMENT SECTIONS CLEARLY:
+
+```js
+// HERO SCROLL ANIMATION
+// VIDEO SCROLL CONTROL
+// PARALLAX EFFECT
+// TEXT REVEAL
+// THEME SWITCHER
+```
+
+---
+
+# ❌ FAILURE CONDITIONS (UNACCEPTABLE)
+
+If ANY of these happen → RESULT IS WRONG:
+
+* Basic fade-in animations only
+* Default scrolling behavior
+* Autoplay video
+* Weak or flat visuals
+* Broken or inconsistent theme switcher
+* “Template-like” appearance
+* No depth / no immersion
+
+---
+
+# ✅ FINAL EXPERIENCE MUST FEEL LIKE:
+
+* Apple product pages
+* Cinematic storytelling
+* Scroll = control mechanism
+* Deep, layered motion
+* Premium, polished, immersive UI
+
+---
+
+# 🔥 FINAL COMMAND
+
+Push EVERYTHING to:
+
+👉 **More advanced**
+👉 **More cinematic**
+👉 **More immersive**
+👉 **More premium**
+
+Do NOT hold back.
+
+This must feel like a **luxury interactive experience**, not a website.

@@ -91,6 +91,24 @@ Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used b
 
 Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
 
+### `artifacts/red-carpet-journey` (`@workspace/red-carpet-journey`)
+
+Cinematic luxury travel website — React + Vite SPA. Dark/light theme, GSAP ScrollTrigger animations, Lenis smooth scroll, Three.js scroll-driven 3D, parallax, text reveals.
+
+- Port: 22501, previewPath: `/`
+- Stack: React 18, Vite, GSAP + ScrollTrigger, Lenis, Three.js, Tailwind CSS v4
+- Pages: Home, Experiences (Tours), Celebrity Partners (Celebrities), 6 Artist profiles (Marco, Sofia, Leila, Amara, James, Carlos), About, Contact
+- Key files:
+  - `src/App.tsx` — routing, theme, page state
+  - `src/index.css` — complete design system (CSS vars, dark mode, all component styles)
+  - `src/lib/gsapAnimations.ts` — GSAP ScrollTrigger parallax, text reveals, stagger
+  - `src/lib/threeScene.ts` — Three.js icosahedron 3D object (scroll-driven)
+  - `src/lib/smoothScroll.ts` — Lenis smooth scroll engine
+  - `src/lib/scrollProgress.ts` — gradient progress bar
+  - `src/components/Loader.tsx` — cinematic GSAP intro loader
+  - `src/components/Nav.tsx` — glassmorphism sticky nav with theme toggle
+  - `src/pages/` — all 6 page components + ArtistPage (slug-driven)
+
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.

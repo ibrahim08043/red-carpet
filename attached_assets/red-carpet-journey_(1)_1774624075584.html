@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Carpet Journey — Luxury Celebrity Travel Experiences</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C8102E; --red-dark: #9B0D23; --red-light: #f5e6e9;
+  --gold: #B8963E; --gold-light: #D4AF6A;
+  --cream: #FAF8F5; --white: #FFFFFF;
+  --black: #0D0D0D; --gray-dark: #2A2A2A;
+  --gray-mid: #6B6B6B; --gray-light: #E8E4DF;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--font-sans); background:var(--cream); color:var(--gray-dark); overflow-x:hidden; }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px 60px;
+  background:rgba(250,248,245,0.96); backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(200,16,46,0.1);
+  transition:padding 0.3s, box-shadow 0.3s;
+}
+.nav-logo { display:flex; align-items:center; gap:12px; text-decoration:none; cursor:pointer; }
+.nav-logo-icon {
+  width:34px; height:34px; background:var(--red); flex-shrink:0;
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+.nav-logo-text { font-family:var(--font-serif); font-size:19px; font-weight:600; color:var(--black); letter-spacing:0.02em; }
+.nav-logo-text span { color:var(--red); }
+.nav-links { display:flex; gap:32px; list-style:none; }
+.nav-links a {
+  font-size:11px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase;
+  text-decoration:none; color:var(--gray-dark); transition:color 0.2s; cursor:pointer;
+  position:relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-4px; left:0; right:0;
+  height:1px; background:var(--red); transform:scaleX(0); transition:transform 0.3s;
+}
+.nav-links a:hover { color:var(--red); }
+.nav-links a:hover::after { transform:scaleX(1); }
+.nav-cta {
+  background:var(--red); color:var(--white); padding:12px 26px;
+  font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase;
+  text-decoration:none; cursor:pointer; border:none; font-family:var(--font-sans);
+  transition:background 0.2s, transform 0.2s;
+}
+.nav-cta:hover { background:var(--red-dark); transform:translateY(-1px); }
+
+/* ── PAGES ── */
+.page { display:none; padding-top:80px; min-height:100vh; }
+.page.active { display:block; animation:pageIn 0.4s ease; }
+@keyframes pageIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── BUTTONS ── */
+.btn-primary {
+  background:var(--red); color:var(--white); padding:15px 38px;
+  font-size:11px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase;
+  text-decoration:none; cursor:pointer; border:none; font-family:var(--font-sans);
+  display:inline-block; transition:all 0.25s;
+}
+.btn-primary:hover { background:var(--red-dark); transform:translateY(-2px); box-shadow:0 8px 24px rgba(200,16,46,0.35); }
+.btn-outline {
+  background:transparent; color:var(--white); padding:14px 38px;
+  font-size:11px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase;
+  text-decoration:none; cursor:pointer; border:1px solid rgba(255,255,255,0.45);
+  font-family:var(--font-sans); display:inline-block; transition:all 0.25s;
+}
+.btn-outline:hover { border-color:var(--white); background:rgba(255,255,255,0.1); }
+.btn-outline-dark {
+  background:transparent; color:var(--black); padding:14px 38px;
+  font-size:11px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase;
+  text-decoration:none; cursor:pointer; border:1px solid var(--gray-dark);
+  font-family:var(--font-sans); display:inline-block; transition:all 0.25s;
+}
+.btn-outline-dark:hover { background:var(--black); color:var(--white); }
+
+/* ── SECTION HEADER ── */
+.section-header { text-align:center; margin-bottom:56px; }
+.section-tag { display:inline-flex; align-items:center; gap:12px; margin-bottom:14px; }
+.section-tag::before,.section-tag::after { content:''; width:28px; height:1px; background:var(--red); }
+.section-tag span { font-size:10px; font-weight:600; letter-spacing:0.25em; text-transform:uppercase; color:var(--red); }
+.section-title { font-family:var(--font-serif); font-size:clamp(34px,4vw,54px); font-weight:300; line-height:1.15; color:var(--black); }
+.section-title em { font-style:italic; color:var(--red); }
+.section-sub { font-size:13px; color:var(--gray-mid); line-height:1.85; max-width:500px; margin:14px auto 0; }
+
+/* PAGE HERO */
+.page-hero { height:360px; position:relative; display:flex; align-items:flex-end; overflow:hidden; }
+.page-hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to right,rgba(0,0,0,0.72) 0%,rgba(0,0,0,0.25) 100%); }
+.page-hero-content { position:relative; z-index:2; padding:0 60px 48px; }
+.page-hero-content h1 { font-family:var(--font-serif); font-size:clamp(40px,5vw,68px); font-weight:300; color:var(--white); line-height:1.1; }
+.page-hero-content h1 em { font-style:italic; color:var(--red); }
+.page-hero-content p { font-size:13px; color:rgba(255,255,255,0.65); margin-top:10px; }
+
+/* ══ HOME ══ */
+.hero {
+  position:relative; height:calc(100vh - 80px);
+  display:flex; align-items:center; overflow:hidden; background:var(--black);
+}
+.hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:hzoom 14s ease-in-out infinite alternate; }
+@keyframes hzoom { from{transform:scale(1)} to{transform:scale(1.05)} }
+.hero-overlay { position:absolute; inset:0; background:linear-gradient(135deg,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.35) 55%,rgba(200,16,46,0.12) 100%); }
+.hero-content { position:relative; z-index:2; max-width:780px; padding:0 80px; animation:fadeUp 1s ease both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+.hero-tag { display:inline-flex; align-items:center; gap:10px; margin-bottom:26px; }
+.hero-tag-line { width:40px; height:1px; background:var(--gold); }
+.hero-tag span { font-size:11px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-light); }
+.hero h1 { font-family:var(--font-serif); font-size:clamp(50px,7vw,90px); font-weight:300; line-height:1.05; color:var(--white); margin-bottom:26px; }
+.hero h1 em { font-style:italic; color:var(--red); }
+.hero p { font-size:14px; font-weight:300; line-height:1.9; color:rgba(255,255,255,0.72); max-width:480px; margin-bottom:44px; }
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+.hero-scroll { position:absolute; bottom:36px; left:80px; z-index:2; display:flex; align-items:center; gap:12px; color:rgba(255,255,255,0.45); font-size:10px; letter-spacing:0.2em; text-transform:uppercase; }
+.hero-scroll-line { width:1px; height:48px; background:rgba(255,255,255,0.28); animation:sline 2s ease-in-out infinite; }
+@keyframes sline { 0%,100%{transform:scaleY(1);opacity:0.28} 50%{transform:scaleY(0.4);opacity:0.9} }
+
+/* Brand Statement */
+.brand-statement { padding:96px 60px; background:var(--white); display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.brand-statement-text h2 { font-family:var(--font-serif); font-size:clamp(36px,3.8vw,56px); font-weight:300; line-height:1.2; margin-bottom:26px; }
+.brand-statement-text h2 em { font-style:italic; color:var(--red); }
+.brand-statement-text p { font-size:14px; line-height:1.9; color:var(--gray-mid); margin-bottom:18px; }
+.brand-visual { position:relative; }
+.brand-visual img { width:100%; height:460px; object-fit:cover; display:block; }
+.brand-badge { position:absolute; bottom:-22px; left:-22px; background:var(--red); color:var(--white); padding:26px 30px; }
+.brand-badge .n { font-size:50px; font-family:var(--font-serif); font-weight:300; line-height:1; display:block; }
+.brand-badge .l { font-size:10px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; }
+
+/* Featured Tours */
+.featured-exp { padding:96px 60px; background:var(--cream); }
+.tours-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; margin-top:56px; }
+.tour-card { position:relative; overflow:hidden; cursor:pointer; height:500px; }
+.tour-card img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.6s ease; }
+.tour-card:hover img { transform:scale(1.06); }
+.tour-card-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.08) 58%,transparent 100%); }
+.tour-card-content { position:absolute; bottom:0; left:0; right:0; padding:32px 28px; }
+.tour-card-cat { font-size:10px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-light); margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+.tour-card-cat::before { content:''; width:18px; height:1px; background:var(--gold); }
+.tour-card h3 { font-family:var(--font-serif); font-size:26px; font-weight:400; line-height:1.2; color:var(--white); margin-bottom:7px; }
+.tour-card-dest { font-size:12px; color:rgba(255,255,255,0.6); margin-bottom:18px; }
+.tour-card-footer { display:flex; align-items:center; justify-content:space-between; }
+.tour-card-price { font-family:var(--font-serif); font-size:22px; color:var(--white); }
+.tour-card-price small { font-family:var(--font-sans); font-size:9px; color:rgba(255,255,255,0.5); letter-spacing:0.1em; text-transform:uppercase; display:block; }
+.tour-card-btn { background:var(--red); color:var(--white); padding:9px 18px; font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; border:none; cursor:pointer; font-family:var(--font-sans); transition:background 0.2s; }
+.tour-card-btn:hover { background:var(--red-dark); }
+
+/* Celebrity Scroll */
+.celebs-scroll-section { padding:96px 0; background:var(--black); overflow:hidden; }
+.celebs-scroll-section .section-title { color:var(--white); }
+.celebs-scroll-section .section-sub { color:rgba(255,255,255,0.45); }
+.celebs-scroll-section .section-header { padding:0 60px; }
+.celeb-track { display:flex; gap:20px; margin-top:52px; animation:scrollT 32s linear infinite; width:max-content; }
+@keyframes scrollT { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.celeb-track:hover { animation-play-state:paused; }
+.celeb-card { width:210px; flex-shrink:0; cursor:pointer; }
+.celeb-card img { width:100%; height:280px; object-fit:cover; display:block; filter:grayscale(25%); transition:filter 0.3s,transform 0.4s; }
+.celeb-card:hover img { filter:grayscale(0%); transform:scale(1.03); }
+.celeb-card-info { padding:14px 0; }
+.celeb-card-name { font-family:var(--font-serif); font-size:17px; color:var(--white); margin-bottom:3px; }
+.celeb-card-type { font-size:10px; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); }
+
+/* How It Works */
+.how-it-works { padding:96px 60px; background:var(--white); }
+.steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:44px; margin-top:56px; position:relative; }
+.steps-grid::before { content:''; position:absolute; top:39px; left:calc(16.66% + 38px); right:calc(16.66% + 38px); height:1px; background:var(--gray-light); }
+.step { text-align:center; padding:0 18px; }
+.step-num { width:78px; height:78px; border:1px solid var(--red); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 26px; font-family:var(--font-serif); font-size:28px; color:var(--red); background:var(--white); position:relative; z-index:1; }
+.step h3 { font-family:var(--font-serif); font-size:22px; font-weight:400; margin-bottom:12px; }
+.step p { font-size:13px; line-height:1.8; color:var(--gray-mid); }
+
+/* Press */
+.press-section { padding:56px 60px; background:var(--cream); border-top:1px solid var(--gray-light); border-bottom:1px solid var(--gray-light); }
+.press-label { text-align:center; font-size:10px; font-weight:600; letter-spacing:0.25em; text-transform:uppercase; color:var(--gray-mid); margin-bottom:32px; }
+.press-logos { display:flex; align-items:center; justify-content:center; gap:56px; flex-wrap:wrap; }
+.press-logo { font-family:var(--font-serif); font-size:20px; font-weight:600; color:var(--gray-mid); opacity:0.35; transition:opacity 0.3s; letter-spacing:0.04em; }
+.press-logo:hover { opacity:0.65; }
+
+/* Newsletter */
+.newsletter { padding:96px 60px; background:var(--red); text-align:center; }
+.newsletter h2 { font-family:var(--font-serif); font-size:clamp(34px,4vw,52px); font-weight:300; color:var(--white); margin-bottom:14px; }
+.newsletter h2 em { font-style:italic; }
+.newsletter p { font-size:13px; color:rgba(255,255,255,0.72); margin-bottom:38px; }
+.newsletter-form { display:flex; justify-content:center; max-width:480px; margin:0 auto; }
+.newsletter-form input { flex:1; padding:16px 22px; font-family:var(--font-sans); font-size:13px; border:none; outline:none; background:rgba(255,255,255,0.14); color:var(--white); }
+.newsletter-form input::placeholder { color:rgba(255,255,255,0.5); }
+.newsletter-form button { padding:16px 30px; background:var(--black); color:var(--white); font-family:var(--font-sans); font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; border:none; cursor:pointer; transition:background 0.2s; }
+.newsletter-form button:hover { background:var(--gray-dark); }
+
+/* ══ TOURS PAGE ══ */
+.tours-filters { background:var(--white); padding:26px 60px; display:flex; align-items:center; gap:12px; border-bottom:1px solid var(--gray-light); flex-wrap:wrap; }
+.filter-label { font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--gray-mid); margin-right:6px; }
+.filter-btn { padding:8px 18px; border:1px solid var(--gray-light); background:transparent; cursor:pointer; font-family:var(--font-sans); font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-dark); transition:all 0.2s; }
+.filter-btn:hover,.filter-btn.active { background:var(--red); border-color:var(--red); color:var(--white); }
+.tours-list { padding:56px 60px; display:grid; grid-template-columns:repeat(2,1fr); gap:36px; background:var(--cream); }
+.tour-list-card { background:var(--white); overflow:hidden; transition:box-shadow 0.3s; cursor:pointer; }
+.tour-list-card:hover { box-shadow:0 14px 44px rgba(0,0,0,0.1); }
+.tour-list-card-top { position:relative; overflow:hidden; height:240px; }
+.tour-list-card-top img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s; }
+.tour-list-card:hover .tour-list-card-top img { transform:scale(1.05); }
+.tour-list-info { padding:32px 28px; }
+.badges { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+.badge { font-size:9px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; padding:4px 10px; }
+.badge-red { background:var(--red-light); color:var(--red); }
+.badge-gold { background:#FDF6E8; color:var(--gold); }
+.badge-book { background:#E8F5E9; color:#2E7D32; }
+.badge-inquire { background:#E3F2FD; color:#1565C0; }
+.tour-list-info h3 { font-family:var(--font-serif); font-size:24px; font-weight:400; line-height:1.2; margin-bottom:6px; color:var(--black); }
+.tour-list-info .dest { font-size:12px; color:var(--gray-mid); margin-bottom:14px; }
+.tour-list-info .desc { font-size:13px; line-height:1.8; color:var(--gray-mid); margin-bottom:20px; }
+.tour-meta { display:flex; gap:20px; margin-bottom:20px; padding-bottom:18px; border-bottom:1px solid var(--gray-light); flex-wrap:wrap; }
+.tour-meta-item { font-size:11px; color:var(--gray-mid); }
+.tour-meta-item strong { display:block; font-size:14px; color:var(--black); font-family:var(--font-serif); font-weight:400; margin-bottom:1px; }
+.tour-list-footer { display:flex; align-items:center; justify-content:space-between; }
+.tour-price { font-family:var(--font-serif); font-size:26px; color:var(--black); }
+.tour-price small { font-family:var(--font-sans); font-size:9px; color:var(--gray-mid); letter-spacing:0.1em; text-transform:uppercase; display:block; }
+
+/* ══ CELEBRITIES PAGE ══ */
+.celebs-intro { padding:80px 60px; background:var(--white); display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.celebs-intro h2 { font-family:var(--font-serif); font-size:clamp(34px,3.5vw,50px); font-weight:300; line-height:1.2; }
+.celebs-intro h2 em { font-style:italic; color:var(--red); }
+.celebs-intro p { font-size:14px; line-height:1.9; color:var(--gray-mid); margin-top:18px; }
+.celebs-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+.celebs-stat { background:var(--cream); padding:36px 24px; text-align:center; }
+.celebs-stat .n { font-family:var(--font-serif); font-size:50px; color:var(--red); line-height:1; margin-bottom:7px; }
+.celebs-stat .l { font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-mid); }
+.celebs-filter-bar { background:var(--cream); padding:24px 60px; display:flex; gap:10px; align-items:center; border-bottom:1px solid var(--gray-light); flex-wrap:wrap; }
+.celebs-grid { padding:56px 60px; background:var(--cream); display:grid; grid-template-columns:repeat(4,1fr); gap:3px; }
+.celeb-profile-card { position:relative; overflow:hidden; cursor:pointer; aspect-ratio:3/4; background:var(--gray-dark); }
+.celeb-profile-card img { width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(18%); transition:transform 0.5s,filter 0.3s; }
+.celeb-profile-card:hover img { transform:scale(1.05); filter:grayscale(0%); }
+.celeb-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 55%); }
+.celeb-profile-info { position:absolute; bottom:0; left:0; right:0; padding:24px 20px; }
+.celeb-profile-cat { font-size:9px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:5px; }
+.celeb-profile-name { font-family:var(--font-serif); font-size:20px; color:var(--white); margin-bottom:6px; }
+.celeb-profile-tours { font-size:10px; color:rgba(255,255,255,0.55); }
+.celeb-hover { position:absolute; inset:0; background:rgba(200,16,46,0.92); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity 0.3s; flex-direction:column; gap:12px; padding:24px; }
+.celeb-profile-card:hover .celeb-hover { opacity:1; }
+.celeb-hover p { font-size:13px; color:rgba(255,255,255,0.88); text-align:center; line-height:1.7; }
+.celeb-hover button { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--white); border:1px solid rgba(255,255,255,0.6); background:transparent; cursor:pointer; padding:9px 20px; font-family:var(--font-sans); transition:all 0.2s; }
+.celeb-hover button:hover { background:rgba(255,255,255,0.15); }
+
+/* ══ ARTIST DETAIL PAGE ══ */
+.artist-hero { position:relative; height:520px; overflow:hidden; display:flex; align-items:flex-end; }
+.artist-hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.artist-hero-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.1) 50%,transparent 100%); }
+.artist-hero-content { position:relative; z-index:2; padding:0 60px 52px; width:100%; display:flex; align-items:flex-end; justify-content:space-between; }
+.artist-hero-left {}
+.artist-cat { font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:flex; align-items:center; gap:10px; }
+.artist-cat::before { content:''; width:28px; height:1px; background:var(--gold); }
+.artist-hero h1 { font-family:var(--font-serif); font-size:clamp(48px,6vw,80px); font-weight:300; color:var(--white); line-height:1.05; margin-bottom:14px; }
+.artist-hero-tagline { font-size:14px; color:rgba(255,255,255,0.65); font-style:italic; font-family:var(--font-serif); max-width:480px; }
+.artist-hero-stats { display:flex; gap:36px; }
+.artist-hero-stat { text-align:center; }
+.artist-hero-stat .n { font-family:var(--font-serif); font-size:36px; color:var(--white); line-height:1; }
+.artist-hero-stat .l { font-size:10px; color:rgba(255,255,255,0.5); letter-spacing:0.1em; text-transform:uppercase; margin-top:4px; }
+
+.artist-body { padding:80px 60px; background:var(--white); display:grid; grid-template-columns:1fr 340px; gap:72px; align-items:start; }
+.artist-bio h2 { font-family:var(--font-serif); font-size:clamp(28px,3vw,40px); font-weight:300; margin-bottom:24px; line-height:1.2; }
+.artist-bio h2 em { font-style:italic; color:var(--red); }
+.artist-bio p { font-size:14px; line-height:1.9; color:var(--gray-mid); margin-bottom:18px; }
+.artist-highlights { margin-top:36px; }
+.artist-highlights h3 { font-family:var(--font-serif); font-size:22px; font-weight:400; margin-bottom:18px; }
+.artist-highlight-item { display:flex; gap:14px; align-items:flex-start; margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--gray-light); }
+.artist-highlight-item:last-child { border:none; }
+.artist-highlight-icon { width:36px; height:36px; background:var(--red-light); color:var(--red); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:14px; }
+.artist-highlight-text strong { font-size:12px; font-weight:600; letter-spacing:0.06em; color:var(--black); display:block; margin-bottom:2px; }
+.artist-highlight-text span { font-size:12px; color:var(--gray-mid); }
+
+.artist-sidebar {}
+.artist-sidebar-card { background:var(--cream); padding:32px 28px; margin-bottom:20px; }
+.artist-sidebar-card h4 { font-size:10px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--gray-mid); margin-bottom:18px; }
+.artist-sidebar-card p { font-size:13px; line-height:1.8; color:var(--gray-mid); }
+.artist-quick-fact { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--gray-light); }
+.artist-quick-fact:last-child { border:none; }
+.artist-quick-fact .k { font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-mid); }
+.artist-quick-fact .v { font-size:13px; color:var(--black); font-family:var(--font-serif); }
+
+.artist-tours-section { padding:72px 60px; background:var(--cream); }
+.artist-tours-section h2 { font-family:var(--font-serif); font-size:clamp(30px,3vw,44px); font-weight:300; margin-bottom:40px; }
+.artist-tours-section h2 em { font-style:italic; color:var(--red); }
+.artist-tours-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:28px; }
+
+.artist-gallery { padding:72px 60px; background:var(--white); }
+.artist-gallery h2 { font-family:var(--font-serif); font-size:clamp(28px,3vw,40px); font-weight:300; margin-bottom:36px; }
+.artist-gallery h2 em { font-style:italic; color:var(--red); }
+.gallery-grid { display:grid; grid-template-columns:2fr 1fr 1fr; grid-template-rows:240px 240px; gap:4px; }
+.gallery-item { overflow:hidden; }
+.gallery-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.4s; }
+.gallery-item:hover img { transform:scale(1.04); }
+.gallery-item.tall { grid-row:span 2; }
+
+/* ══ ABOUT PAGE ══ */
+.about-story { padding:96px 60px; background:var(--white); display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+.about-story-text h2 { font-family:var(--font-serif); font-size:clamp(36px,4vw,56px); font-weight:300; line-height:1.2; margin-bottom:28px; }
+.about-story-text h2 em { font-style:italic; color:var(--red); }
+.about-story-text p { font-size:14px; line-height:1.9; color:var(--gray-mid); margin-bottom:18px; }
+.about-visuals img { width:100%; display:block; object-fit:cover; }
+.about-visuals img:first-child { height:320px; margin-bottom:4px; }
+.about-visuals img:last-child { height:180px; }
+.about-quote { padding:76px 110px; background:var(--cream); text-align:center; border-top:1px solid var(--gray-light); }
+.about-quote blockquote { font-family:var(--font-serif); font-size:clamp(22px,2.8vw,36px); font-weight:300; font-style:italic; line-height:1.55; color:var(--black); position:relative; }
+.about-quote blockquote::before { content:'"'; font-size:110px; color:var(--red); opacity:0.12; position:absolute; top:-36px; left:-16px; font-family:var(--font-serif); line-height:1; }
+.about-quote cite { display:block; margin-top:22px; font-style:normal; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--gray-mid); }
+.about-trust { padding:76px 60px; background:var(--white); display:grid; grid-template-columns:repeat(4,1fr); gap:36px; }
+.trust-item { text-align:center; padding:28px 16px; }
+.trust-icon { font-size:30px; margin-bottom:14px; display:block; }
+.trust-item h4 { font-family:var(--font-serif); font-size:18px; font-weight:400; margin-bottom:10px; }
+.trust-item p { font-size:12px; line-height:1.75; color:var(--gray-mid); }
+
+/* ══ CONTACT PAGE ══ */
+.contact-layout { padding:76px 60px; background:var(--cream); display:grid; grid-template-columns:1fr 1.6fr; gap:76px; }
+.contact-info h2 { font-family:var(--font-serif); font-size:clamp(34px,3.5vw,48px); font-weight:300; line-height:1.2; margin-bottom:22px; }
+.contact-info h2 em { font-style:italic; color:var(--red); }
+.contact-info p { font-size:13px; line-height:1.9; color:var(--gray-mid); margin-bottom:36px; }
+.contact-detail { display:flex; gap:14px; align-items:flex-start; margin-bottom:24px; }
+.contact-detail-icon { width:42px; height:42px; flex-shrink:0; border:1px solid var(--red); display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--red); }
+.contact-detail-text strong { font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--black); display:block; margin-bottom:3px; }
+.contact-detail-text span { font-size:13px; color:var(--gray-mid); }
+.contact-form-wrap { background:var(--white); padding:48px; }
+.form-title { font-family:var(--font-serif); font-size:26px; font-weight:400; margin-bottom:6px; }
+.form-sub { font-size:12px; color:var(--gray-mid); margin-bottom:32px; }
+.form-type-toggle { display:grid; grid-template-columns:1fr 1fr; gap:0; margin-bottom:26px; border:1px solid var(--gray-light); }
+.form-type-btn { padding:13px; text-align:center; font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; border:none; background:transparent; color:var(--gray-mid); font-family:var(--font-sans); transition:all 0.2s; }
+.form-type-btn.active { background:var(--red); color:var(--white); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px; }
+.form-group { margin-bottom:18px; }
+.form-group label { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--gray-mid); display:block; margin-bottom:7px; }
+.form-group input,.form-group select,.form-group textarea { width:100%; padding:13px 15px; border:1px solid var(--gray-light); background:var(--cream); font-family:var(--font-sans); font-size:13px; color:var(--gray-dark); outline:none; transition:border-color 0.2s; appearance:none; }
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:var(--red); }
+.form-group textarea { height:110px; resize:vertical; }
+
+/* ── FOOTER ── */
+footer { background:var(--black); color:var(--white); padding:76px 60px 36px; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:56px; margin-bottom:56px; }
+.footer-brand-logo { display:flex; align-items:center; gap:11px; margin-bottom:18px; }
+.footer-brand-logo .li { width:30px; height:30px; background:var(--red); clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+.footer-brand-logo span { font-family:var(--font-serif); font-size:17px; font-weight:600; color:var(--white); }
+.footer-brand-logo span em { font-style:normal; color:var(--red); }
+.footer-brand p { font-size:12px; line-height:1.85; color:rgba(255,255,255,0.38); margin-bottom:22px; }
+.footer-social { display:flex; gap:10px; }
+.footer-social a { width:34px; height:34px; border:1px solid rgba(255,255,255,0.14); display:flex; align-items:center; justify-content:center; text-decoration:none; color:rgba(255,255,255,0.45); font-size:12px; transition:all 0.2s; }
+.footer-social a:hover { border-color:var(--red); color:var(--red); }
+.footer-col h4 { font-size:10px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--white); margin-bottom:18px; }
+.footer-col ul { list-style:none; }
+.footer-col ul li { margin-bottom:11px; }
+.footer-col ul li a { font-size:12px; color:rgba(255,255,255,0.38); text-decoration:none; cursor:pointer; transition:color 0.2s; }
+.footer-col ul li a:hover { color:var(--red); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.07); padding-top:28px; display:flex; align-items:center; justify-content:space-between; }
+.footer-bottom p { font-size:11px; color:rgba(255,255,255,0.25); }
+.footer-bottom .tgi { font-size:11px; color:rgba(255,255,255,0.25); }
+.footer-bottom .tgi span { color:var(--red); }
+
+/* Back button */
+.back-btn { display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--gray-mid); cursor:pointer; padding:16px 60px; background:var(--cream); border-bottom:1px solid var(--gray-light); width:100%; transition:color 0.2s; text-decoration:none; }
+.back-btn:hover { color:var(--red); }
+.back-btn::before { content:'←'; font-size:14px; }
+
+/* Fade-in */
+.fade-in { opacity:0; transform:translateY(22px); transition:opacity 0.7s ease,transform 0.7s ease; }
+.fade-in.visible { opacity:1; transform:translateY(0); }
+
+/* Responsive */
+@media(max-width:1100px){
+  .tours-grid{grid-template-columns:1fr 1fr}
+  .celebs-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:36px}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gallery-item.tall{grid-row:span 1}
+}
+@media(max-width:768px){
+  nav{padding:18px 20px}
+  .nav-links,.nav-cta{display:none}
+  .hero-content{padding:0 20px}
+  .brand-statement,.about-story,.celebs-intro,.contact-layout,.artist-body{grid-template-columns:1fr}
+  .tours-grid,.celebs-grid{grid-template-columns:1fr}
+  .tours-list,.artist-tours-grid{grid-template-columns:1fr;padding:32px 20px}
+  section,[class*="section"],[class*="-section"]{padding-left:20px !important;padding-right:20px !important}
+  .about-trust{grid-template-columns:1fr 1fr}
+  .celebs-stats{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  footer{padding:52px 20px 28px}
+  .about-quote{padding:52px 24px}
+  .contact-form-wrap{padding:28px 20px}
+  .form-row{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr}
+  .steps-grid::before{display:none}
+  .page-hero-content{padding:0 20px 40px}
+  .artist-hero-content{flex-direction:column;align-items:flex-start;gap:24px;padding:0 20px 36px}
+  .gallery-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .gallery-item.tall{grid-row:span 1}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-icon"></div>
+    <span class="nav-logo-text">Red Carpet <span>Journey</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showPage('tours')">Experiences</a></li>
+    <li><a onclick="showPage('celebrities')">Celebrity Partners</a></li>
+    <li><a onclick="showPage('about')">About Us</a></li>
+    <li><a onclick="showPage('contact')">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('contact')">Inquire Now</button>
+</nav>
+
+<!-- ═══════════════════ HOME ═══════════════════ -->
+<div id="home" class="page active">
+
+  <section class="hero">
+    <img src="https://picsum.photos/seed/rcj-hero/1800/1000" alt="Luxury travel hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag"><div class="hero-tag-line"></div><span>Luxury Celebrity Travel</span></div>
+      <h1>Travel <em>Beyond</em><br>the Ordinary</h1>
+      <p>Experience the world's most extraordinary destinations alongside acclaimed musicians, celebrated chefs, award-winning actors, and iconic athletes. Every journey, a memory of a lifetime.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('tours')">Explore Experiences</button>
+        <button class="btn-outline" onclick="showPage('celebrities')">Our Celebrity Partners</button>
+      </div>
+    </div>
+    <div class="hero-scroll"><div class="hero-scroll-line"></div><span>Scroll</span></div>
+  </section>
+
+  <section class="brand-statement fade-in">
+    <div class="brand-statement-text">
+      <h2>Where <em>Celebrity Access</em> Meets World-Class Travel</h2>
+      <p>Red Carpet Journey reimagines luxury travel by placing you alongside the world's most celebrated personalities. Not just tours — shared experiences crafted by icons, for those who seek the truly extraordinary.</p>
+      <p>Born from TGI Tours' 20+ years of Mediterranean and global expertise, we bring you unparalleled access to destinations and personalities that most can only dream of.</p>
+      <button class="btn-primary" onclick="showPage('about')" style="margin-top:14px">Our Story</button>
+    </div>
+    <div class="brand-visual">
+      <img src="https://picsum.photos/seed/rcj-brand/800/460" alt="Luxury travel experience">
+      <div class="brand-badge"><span class="n">20+</span><span class="l">Years of Excellence</span></div>
+    </div>
+  </section>
+
+  <section class="featured-exp fade-in">
+    <div class="section-header">
+      <div class="section-tag"><span>Curated Experiences</span></div>
+      <h2 class="section-title">Featured <em>Journeys</em></h2>
+      <p class="section-sub">Each experience is meticulously crafted with our celebrity partners to offer intimate, unforgettable access to the world's finest destinations.</p>
+    </div>
+    <div class="tours-grid">
+      <div class="tour-card" onclick="showPage('tours')">
+        <img src="https://picsum.photos/seed/rcj-venice/800/700" alt="Venice">
+        <div class="tour-card-overlay"></div>
+        <div class="tour-card-content">
+          <div class="tour-card-cat">Chef's Edition</div>
+          <h3>Venice Through a Culinary Lens</h3>
+          <div class="tour-card-dest">📍 Venice, Italy · 8 Days</div>
+          <div class="tour-card-footer">
+            <div class="tour-card-price"><small>From</small>$12,500</div>
+            <button class="tour-card-btn">View Tour</button>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card" onclick="showPage('tours')">
+        <img src="https://picsum.photos/seed/rcj-greece/800/700" alt="Santorini">
+        <div class="tour-card-overlay"></div>
+        <div class="tour-card-content">
+          <div class="tour-card-cat">Music & Culture</div>
+          <h3>Santorini Sunset Sessions</h3>
+          <div class="tour-card-dest">📍 Santorini, Greece · 6 Days</div>
+          <div class="tour-card-footer">
+            <div class="tour-card-price"><small>From</small>$18,900</div>
+            <button class="tour-card-btn">View Tour</button>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card" onclick="showPage('tours')">
+        <img src="https://picsum.photos/seed/rcj-tokyo/800/700" alt="Tokyo">
+        <div class="tour-card-overlay"></div>
+        <div class="tour-card-content">
+          <div class="tour-card-cat">Fashion & Style</div>
+          <h3>Tokyo Fashion Week Access</h3>
+          <div class="tour-card-dest">📍 Tokyo, Japan · 7 Days</div>
+          <div class="tour-card-footer">
+            <div class="tour-card-price"><small>From</small>$24,000</div>
+            <button class="tour-card-btn">View Tour</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:44px">
+      <button class="btn-primary" onclick="showPage('tours')">View All Experiences</button>
+    </div>
+  </section>
+
+  <section class="celebs-scroll-section fade-in">
+    <div class="section-header">
+      <div class="section-tag"><span style="color:var(--gold-light)">Our Partners</span></div>
+      <h2 class="section-title" style="color:var(--white)">Iconic <em>Hosts</em></h2>
+      <p class="section-sub">Travel with celebrated personalities from music, film, cuisine, sport, and fashion.</p>
+    </div>
+    <div style="overflow:hidden">
+      <div class="celeb-track">
+        <div class="celeb-card" onclick="showArtist('marco')"><img src="https://picsum.photos/seed/rcj-c1/400/350" alt="Marco"><div class="celeb-card-info"><div class="celeb-card-name">Marco A. Rivera</div><div class="celeb-card-type">Musician</div></div></div>
+        <div class="celeb-card" onclick="showArtist('sofia')"><img src="https://picsum.photos/seed/rcj-c2/400/350" alt="Sofia"><div class="celeb-card-info"><div class="celeb-card-name">Sofia Marchetti</div><div class="celeb-card-type">Celebrity Chef</div></div></div>
+        <div class="celeb-card" onclick="showArtist('leila')"><img src="https://picsum.photos/seed/rcj-c3/400/350" alt="Leila"><div class="celeb-card-info"><div class="celeb-card-name">Leila Navarro</div><div class="celeb-card-type">Actress</div></div></div>
+        <div class="celeb-card" onclick="showArtist('amara')"><img src="https://picsum.photos/seed/rcj-c4/400/350" alt="Amara"><div class="celeb-card-info"><div class="celeb-card-name">Amara Diallo</div><div class="celeb-card-type">Fashion Icon</div></div></div>
+        <div class="celeb-card" onclick="showArtist('james')"><img src="https://picsum.photos/seed/rcj-c5/400/350" alt="James"><div class="celeb-card-info"><div class="celeb-card-name">James O'Brien</div><div class="celeb-card-type">Athlete</div></div></div>
+        <div class="celeb-card" onclick="showArtist('carlos')"><img src="https://picsum.photos/seed/rcj-c6/400/350" alt="Carlos"><div class="celeb-card-info"><div class="celeb-card-name">Carlos Vega</div><div class="celeb-card-type">Film Director</div></div></div>
+        <!-- duplicate for loop -->
+        <div class="celeb-card" onclick="showArtist('marco')"><img src="https://picsum.photos/seed/rcj-c1/400/350" alt="Marco"><div class="celeb-card-info"><div class="celeb-card-name">Marco A. Rivera</div><div class="celeb-card-type">Musician</div></div></div>
+        <div class="celeb-card" onclick="showArtist('sofia')"><img src="https://picsum.photos/seed/rcj-c2/400/350" alt="Sofia"><div class="celeb-card-info"><div class="celeb-card-name">Sofia Marchetti</div><div class="celeb-card-type">Celebrity Chef</div></div></div>
+        <div class="celeb-card" onclick="showArtist('leila')"><img src="https://picsum.photos/seed/rcj-c3/400/350" alt="Leila"><div class="celeb-card-info"><div class="celeb-card-name">Leila Navarro</div><div class="celeb-card-type">Actress</div></div></div>
+        <div class="celeb-card" onclick="showArtist('amara')"><img src="https://picsum.photos/seed/rcj-c4/400/350" alt="Amara"><div class="celeb-card-info"><div class="celeb-card-name">Amara Diallo</div><div class="celeb-card-type">Fashion Icon</div></div></div>
+        <div class="celeb-card" onclick="showArtist('james')"><img src="https://picsum.photos/seed/rcj-c5/400/350" alt="James"><div class="celeb-card-info"><div class="celeb-card-name">James O'Brien</div><div class="celeb-card-type">Athlete</div></div></div>
+        <div class="celeb-card" onclick="showArtist('carlos')"><img src="https://picsum.photos/seed/rcj-c6/400/350" alt="Carlos"><div class="celeb-card-info"><div class="celeb-card-name">Carlos Vega</div><div class="celeb-card-type">Film Director</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works fade-in">
+    <div class="section-header">
+      <div class="section-tag"><span>Simple Process</span></div>
+      <h2 class="section-title">How It <em>Works</em></h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step"><div class="step-num">01</div><h3>Choose Your Experience</h3><p>Browse our curated collection of celebrity-hosted journeys. Filter by destination, celebrity type, or travel style to find your perfect match.</p></div>
+      <div class="step"><div class="step-num">02</div><h3>Book or Apply</h3><p>Select instant booking for available dates, or submit a personalized inquiry for exclusive or private group journeys. Our concierge handles everything.</p></div>
+      <div class="step"><div class="step-num">03</div><h3>Live the Experience</h3><p>Arrive and immerse yourself. Private dinners, backstage access, and exclusive tours led by your celebrity host — every moment crafted to perfection.</p></div>
+    </div>
+  </section>
+
+  <section class="press-section fade-in">
+    <div class="press-label">As Featured In</div>
+    <div class="press-logos">
+      <span class="press-logo">Condé Nast Traveler</span>
+      <span class="press-logo">Forbes Travel</span>
+      <span class="press-logo">Travel + Leisure</span>
+      <span class="press-logo">Vogue</span>
+      <span class="press-logo">Robb Report</span>
+    </div>
+  </section>
+
+  <section class="newsletter fade-in">
+    <h2>Join the <em>Inner Circle</em></h2>
+    <p>Be first to access exclusive releases, private experiences, and celebrity partner announcements.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Your email address">
+      <button>Request Access</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ═══════════════════ TOURS ═══════════════════ -->
+<div id="tours" class="page">
+  <div class="page-hero">
+    <img src="https://picsum.photos/seed/rcj-tours-hero/1600/400" alt="Tours">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content"><h1>Our <em>Experiences</em></h1><p>Handcrafted journeys alongside the world's most celebrated personalities</p></div>
+  </div>
+  <div class="tours-filters">
+    <span class="filter-label">Filter By:</span>
+    <button class="filter-btn active" onclick="setFilter(this)">All</button>
+    <button class="filter-btn" onclick="setFilter(this)">Music & Arts</button>
+    <button class="filter-btn" onclick="setFilter(this)">Culinary</button>
+    <button class="filter-btn" onclick="setFilter(this)">Film & Fashion</button>
+    <button class="filter-btn" onclick="setFilter(this)">Sport & Adventure</button>
+    <button class="filter-btn" onclick="setFilter(this)">Book Now</button>
+    <button class="filter-btn" onclick="setFilter(this)">Inquire Only</button>
+  </div>
+  <div class="tours-list">
+
+    <div class="tour-list-card">
+      <div class="tour-list-card-top"><img src="https://picsum.photos/seed/rcj-venice/800/500" alt="Venice"></div>
+      <div class="tour-list-info">
+        <div class="badges"><span class="badge badge-red">Culinary</span><span class="badge badge-book">Book Now</span></div>
+        <h3>Venice Through a Culinary Lens</h3>
+        <div class="dest">📍 Venice, Italy · with <strong style="color:var(--red);cursor:pointer" onclick="showArtist('sofia')">Sofia Marchetti</strong></div>
+        <p class="desc">Join award-winning chef Sofia Marchetti on an intimate culinary odyssey through Venice's hidden markets, private palazzos, and Michelin-starred kitchens.</p>
+        <div class="tour-meta">
+          <div class="tour-meta-item"><strong>8 Days</strong>Duration</div>
+          <div class="tour-meta-item"><strong>Max 12</strong>Guests</div>
+          <div class="tour-meta-item"><strong>Apr–Oct</strong>Season</div>
+        </div>
+        <div class="tour-list-footer">
+          <div class="tour-price"><small>From</small>$12,500</div>
+          <button class="btn-primary" onclick="showPage('contact')">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour-list-card">
+      <div class="tour-list-card-top"><img src="https://picsum.photos/seed/rcj-greece2/800/500" alt="Santorini"></div>
+      <div class="tour-list-info">
+        <div class="badges"><span class="badge badge-gold">Music & Arts</span><span class="badge badge-inquire">Inquire Only</span></div>
+        <h3>Santorini Sunset Sessions</h3>
+        <div class="dest">📍 Santorini, Greece · with <strong style="color:var(--red);cursor:pointer" onclick="showArtist('marco')">Marco A. Rivera</strong></div>
+        <p class="desc">Grammy-winning musician Marco A. Rivera hosts an intimate retreat on the clifftops of Oia. Private acoustic performances, yacht cruises, and hidden Aegean gems.</p>
+        <div class="tour-meta">
+          <div class="tour-meta-item"><strong>6 Days</strong>Duration</div>
+          <div class="tour-meta-item"><strong>Max 8</strong>Guests</div>
+          <div class="tour-meta-item"><strong>May–Sep</strong>Season</div>
+        </div>
+        <div class="tour-list-footer">
+          <div class="tour-price"><small>From</small>$18,900</div>
+          <button class="btn-primary" onclick="showPage('contact')">Inquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour-list-card">
+      <div class="tour-list-card-top"><img src="https://picsum.photos/seed/rcj-tokyo2/800/500" alt="Tokyo"></div>
+      <div class="tour-list-info">
+        <div class="badges"><span class="badge badge-red">Fashion</span><span class="badge badge-inquire">Inquire Only</span></div>
+        <h3>Tokyo Fashion Week Private Access</h3>
+        <div class="dest">📍 Tokyo, Japan · with <strong style="color:var(--red);cursor:pointer" onclick="showArtist('amara')">Amara Diallo</strong></div>
+        <p class="desc">Fashion icon Amara Diallo curates 7 days of Tokyo's style universe — front-row access, private designer ateliers, Harajuku discoveries, and industry dinners.</p>
+        <div class="tour-meta">
+          <div class="tour-meta-item"><strong>7 Days</strong>Duration</div>
+          <div class="tour-meta-item"><strong>Max 10</strong>Guests</div>
+          <div class="tour-meta-item"><strong>Mar & Oct</strong>Season</div>
+        </div>
+        <div class="tour-list-footer">
+          <div class="tour-price"><small>From</small>$24,000</div>
+          <button class="btn-primary" onclick="showPage('contact')">Inquire</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour-list-card">
+      <div class="tour-list-card-top"><img src="https://picsum.photos/seed/rcj-morocco/800/500" alt="Morocco"></div>
+      <div class="tour-list-info">
+        <div class="badges"><span class="badge badge-gold">Film & Arts</span><span class="badge badge-book">Book Now</span></div>
+        <h3>Morocco: A Filmmaker's Eye</h3>
+        <div class="dest">📍 Marrakech & Atlas, Morocco · with <strong style="color:var(--red);cursor:pointer" onclick="showArtist('carlos')">Carlos Vega</strong></div>
+        <p class="desc">Acclaimed director Carlos Vega opens up Morocco through cinema — private screenings, medina explorations, Sahara desert camps, and iconic film locations.</p>
+        <div class="tour-meta">
+          <div class="tour-meta-item"><strong>9 Days</strong>Duration</div>
+          <div class="tour-meta-item"><strong>Max 14</strong>Guests</div>
+          <div class="tour-meta-item"><strong>Oct–Apr</strong>Season</div>
+        </div>
+        <div class="tour-list-footer">
+          <div class="tour-price"><small>From</small>$9,800</div>
+          <button class="btn-primary" onclick="showPage('contact')">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════ CELEBRITIES ═══════════════════ -->
+<div id="celebrities" class="page">
+  <div class="page-hero">
+    <img src="https://picsum.photos/seed/rcj-celeb-hero/1600/400" alt="Celebrities">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content"><h1>Celebrity <em>Partners</em></h1><p>Icons who shape culture — now shaping your travels</p></div>
+  </div>
+  <div class="celebs-intro">
+    <div>
+      <h2>Travel with the<br><em>World's Icons</em></h2>
+      <p>Our celebrity partners aren't just names on an itinerary. They are the architects of every experience — sharing their personal passions, trusted contacts, and intimate knowledge of each destination.</p>
+      <p>From a Grammy-winning musician's favorite late-night jazz bar in New Orleans, to an Olympic athlete's secret training trails in the Swiss Alps — these are moments no travel agent can manufacture.</p>
+    </div>
+    <div class="celebs-stats">
+      <div class="celebs-stat"><div class="n">40+</div><div class="l">Celebrity Partners</div></div>
+      <div class="celebs-stat"><div class="n">6</div><div class="l">Categories</div></div>
+      <div class="celebs-stat"><div class="n">60+</div><div class="l">Destinations</div></div>
+    </div>
+  </div>
+  <div class="celebs-filter-bar">
+    <span class="filter-label">Category:</span>
+    <button class="filter-btn active" onclick="setFilter(this)">All</button>
+    <button class="filter-btn" onclick="setFilter(this)">Musicians</button>
+    <button class="filter-btn" onclick="setFilter(this)">Actors</button>
+    <button class="filter-btn" onclick="setFilter(this)">Chefs</button>
+    <button class="filter-btn" onclick="setFilter(this)">Athletes</button>
+    <button class="filter-btn" onclick="setFilter(this)">Fashion</button>
+    <button class="filter-btn" onclick="setFilter(this)">Influencers</button>
+  </div>
+  <div class="celebs-grid">
+    <div class="celeb-profile-card" onclick="showArtist('marco')">
+      <img src="https://picsum.photos/seed/rcj-c1/500/600" alt="Marco">
+      <div class="celeb-overlay"></div>
+      <div class="celeb-profile-info"><div class="celeb-profile-cat">Musician</div><div class="celeb-profile-name">Marco A. Rivera</div><div class="celeb-profile-tours">3 Active Tours</div></div>
+      <div class="celeb-hover"><p>Grammy-winning artist takes you through the soul of Santorini, New Orleans & Istanbul through music and culture.</p><button>View Profile</button></div>
+    </div>
+    <div class="celeb-profile-card" onclick="showArtist('sofia')">
+      <img src="https://picsum.photos/seed/rcj-c2/500/600" alt="Sofia">
+      <div class="celeb-overlay"></div>
+      <div class="celeb-profile-info"><div class="celeb-profile-cat">Celebrity Chef</div><div class="celeb-profile-name">Sofia Marchetti</div><div class="celeb-profile-tours">2 Active Tours</div></div>
+      <div class="celeb-hover"><p>Michelin-starred chef and author transforms culinary tours of Italy and Spain into profound gastronomic adventures.</p><button>View Profile</button></div>
+    </div>
+    <div class="celeb-profile-card" onclick="showArtist('leila')">
+      <img src="https://picsum.photos/seed/rcj-c3/500/600" alt="Leila">
+      <div class="celeb-overlay"></div>
+      <div class="celeb-profile-info"><div class="celeb-profile-cat">Actress</div><div class="celeb-profile-name">Leila Navarro</div><div class="celeb-profile-tours">2 Active Tours</div></div>
+      <div class="celeb-hover"><p>Award-winning actress brings her love of Latin America and Andalusia to life in stunning, cinematic journeys.</p><button>View Profile</button></div>
+    </div>
+    <div class="celeb-profile-card" onclick="showArtist('amara')">
+      <img src="https://picsum.photos/seed/rcj-c4/500/600" alt="Amara">
+      <div class="celeb-overlay"></div>
+      <div class="celeb-profile-info"><div class="celeb-profile-cat">Fashion Icon</div><div class="celeb-profile-name">Amara Diallo</div><div class="celeb-profile-tours">3 Active Tours</div></div>
+      <div class="celeb-hover"><p>Global style icon hosts immersive fashion journeys through Tokyo, Paris, and Lagos fashion weeks.</p><button>View Profile</button></div>
+    </div>
+    <div class="celeb-profile-card" onclick="showArtist('james')">
+      <img src="https://picsum.photos/seed/rcj-c5/500/600" alt="James">
+      <div class="celeb-overlay"></div>
+      <div class="celeb-profile-info"><div class="celeb-profile-cat">Athlete</div><div class="celeb-profile-name">James O'Brien</div><div class="celeb-profile-tours">2 Active Tours</div></div>
+      <div class="celeb-hover"><p>Olympic gold medalist leads adventure and wellness retreats through the Swiss Alps, New Zealand, and Patagonia.</p><button>View Profile</button></div>
+    </div>
+    <div class="celeb-profile-card" onclick="showArtist('carlos')">
+      <img src="https://picsum.photos/seed/rcj-c6/500/600" alt="Carlos">
+      <div class="celeb-overlay"></div>
+      <div class="celeb-profile-info"><div class="celeb-profile-cat">Film Director</div><div class="celeb-profile-name">Carlos Vega</div><div class="celeb-profile-tours">1 Active Tour</div></div>
+      <div class="celeb-hover"><p>Cannes-acclaimed director opens up Morocco and Andalusia through cinema, storytelling, and cultural immersion.</p><button>View Profile</button></div>
+    </div>
+    <div class="celeb-profile-card" onclick="showArtist('marco')">
+      <img src="https://picsum.photos/seed/rcj-c7/500/600" alt="Kenji">
+      <div class="celeb-overlay"></div>
+      <div class="celeb-profile-info"><div class="celeb-profile-cat">Chef</div><div class="celeb-profile-name">Kenji Tanaka</div><div class="celeb-profile-tours">2 Active Tours</div></div>
+      <div class="celeb-hover"><p>Japan's most celebrated fusion chef guides intimate experiences through Tokyo's hidden culinary underground.</p><button>View Profile</button></div>
+    </div>
+    <div class="celeb-profile-card" onclick="showArtist('marco')">
+      <img src="https://picsum.photos/seed/rcj-c8/500/600" alt="Isabella">
+      <div class="celeb-overlay"></div>
+      <div class="celeb-profile-info"><div class="celeb-profile-cat">Influencer</div><div class="celeb-profile-name">Isabella Cruz</div><div class="celeb-profile-tours">2 Active Tours</div></div>
+      <div class="celeb-hover"><p>Renowned wellness influencer leads transformative retreats through Bali, Costa Rica, and Morocco.</p><button>View Profile</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ ARTIST DETAIL PAGES ═══════════════════ -->
+
+<!-- MARCO -->
+<div id="artist-marco" class="page">
+  <a class="back-btn" onclick="history.back(); return false;" href="#">Back to Celebrity Partners</a>
+  <div class="artist-hero">
+    <img src="https://picsum.photos/seed/rcj-c1-hero/1600/520" alt="Marco A. Rivera">
+    <div class="artist-hero-overlay"></div>
+    <div class="artist-hero-content">
+      <div class="artist-hero-left">
+        <div class="artist-cat">Musician</div>
+        <h1>Marco A. Rivera</h1>
+        <div class="artist-hero-tagline">"Music is how I see every destination — it reveals what words cannot."</div>
+      </div>
+      <div class="artist-hero-stats">
+        <div class="artist-hero-stat"><div class="n">3</div><div class="l">Active Tours</div></div>
+        <div class="artist-hero-stat"><div class="n">2×</div><div class="l">Grammy Winner</div></div>
+        <div class="artist-hero-stat"><div class="n">18+</div><div class="l">Years Touring</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="artist-body">
+    <div class="artist-bio">
+      <h2>The Artist Who <em>Hears</em> the World</h2>
+      <p>Marco A. Rivera is a two-time Grammy Award-winning musician, composer, and cultural ambassador whose music has defined a generation. Born in Puerto Rico and raised between San Juan and New York City, Marco's sound weaves together jazz, flamenco, and Latin soul into something entirely his own.</p>
+      <p>Through Red Carpet Journey, Marco invites a select few into the deeply personal world of his travels — the late-night jazz bars of New Orleans that inspired his debut album, the whitewashed clifftops of Santorini where he wrote his most celebrated compositions, and the ancient streets of Istanbul where he discovered the raw beauty of Eastern musical traditions.</p>
+      <p>Each journey is not a concert tour — it is a deeply intimate cultural immersion. Guests share meals, sunsets, and spontaneous musical moments with Marco, gaining access to the people and places that have shaped one of music's most compelling voices.</p>
+      <div class="artist-highlights">
+        <h3>Signature Experiences</h3>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🎵</div><div class="artist-highlight-text"><strong>Private Acoustic Performances</strong><span>Intimate sets in exclusive locations — clifftops, private estates, and historic venues</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🍷</div><div class="artist-highlight-text"><strong>Music & Wine Evenings</strong><span>Curated wine tastings paired with live musical storytelling from Marco's career</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🎙️</div><div class="artist-highlight-text"><strong>Songwriting Workshop</strong><span>An exclusive session where guests collaborate with Marco to create an original piece</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🌅</div><div class="artist-highlight-text"><strong>Sunset Yacht Sessions</strong><span>Private yacht with live music as the sun dips below the Aegean horizon</span></div></div>
+      </div>
+    </div>
+    <div class="artist-sidebar">
+      <div class="artist-sidebar-card">
+        <h4>Quick Facts</h4>
+        <div class="artist-quick-fact"><span class="k">Category</span><span class="v">Musician</span></div>
+        <div class="artist-quick-fact"><span class="k">Nationality</span><span class="v">Puerto Rican–American</span></div>
+        <div class="artist-quick-fact"><span class="k">Genre</span><span class="v">Latin Jazz / Flamenco Soul</span></div>
+        <div class="artist-quick-fact"><span class="k">Awards</span><span class="v">2× Grammy, 3× Latin Grammy</span></div>
+        <div class="artist-quick-fact"><span class="k">Active Tours</span><span class="v">3 Experiences</span></div>
+        <div class="artist-quick-fact"><span class="k">Group Size</span><span class="v">Max 8–12 guests</span></div>
+      </div>
+      <div class="artist-sidebar-card">
+        <h4>Destinations</h4>
+        <p style="font-size:13px;line-height:1.8;color:var(--gray-mid)">🇬🇷 Santorini, Greece<br>🇺🇸 New Orleans, USA<br>🇹🇷 Istanbul, Turkey<br>🇵🇷 San Juan, Puerto Rico</p>
+      </div>
+      <div style="margin-top:4px">
+        <button class="btn-primary" style="width:100%;text-align:center;display:block" onclick="showPage('contact')">Inquire About Tours</button>
+        <button class="btn-outline-dark" style="width:100%;text-align:center;display:block;margin-top:10px" onclick="showPage('tours')">Browse All Experiences</button>
+      </div>
+    </div>
+  </div>
+  <div class="artist-tours-section">
+    <h2>Marco's <em>Active Tours</em></h2>
+    <div class="artist-tours-grid">
+      <div class="tour-list-card">
+        <div class="tour-list-card-top"><img src="https://picsum.photos/seed/rcj-greece2/800/400" alt="Santorini"></div>
+        <div class="tour-list-info">
+          <div class="badges"><span class="badge badge-gold">Music & Arts</span><span class="badge badge-inquire">Inquire Only</span></div>
+          <h3>Santorini Sunset Sessions</h3>
+          <div class="dest">📍 Santorini, Greece</div>
+          <div class="tour-meta">
+            <div class="tour-meta-item"><strong>6 Days</strong>Duration</div>
+            <div class="tour-meta-item"><strong>Max 8</strong>Guests</div>
+          </div>
+          <div class="tour-list-footer">
+            <div class="tour-price"><small>From</small>$18,900</div>
+            <button class="btn-primary" onclick="showPage('contact')">Inquire</button>
+          </div>
+        </div>
+      </div>
+      <div class="tour-list-card">
+        <div class="tour-list-card-top"><img src="https://picsum.photos/seed/rcj-nola/800/400" alt="New Orleans"></div>
+        <div class="tour-list-info">
+          <div class="badges"><span class="badge badge-gold">Music & Arts</span><span class="badge badge-book">Book Now</span></div>
+          <h3>New Orleans Soul Immersion</h3>
+          <div class="dest">📍 New Orleans, USA</div>
+          <div class="tour-meta">
+            <div class="tour-meta-item"><strong>5 Days</strong>Duration</div>
+            <div class="tour-meta-item"><strong>Max 12</strong>Guests</div>
+          </div>
+          <div class="tour-list-footer">
+            <div class="tour-price"><small>From</small>$8,500</div>
+            <button class="btn-primary" onclick="showPage('contact')">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="artist-gallery">
+    <h2>Journey <em>Gallery</em></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item tall"><img src="https://picsum.photos/seed/rcj-g1/600/500" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-g2/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-g3/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-g4/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-g5/400/240" alt="Gallery"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SOFIA -->
+<div id="artist-sofia" class="page">
+  <a class="back-btn" onclick="history.back(); return false;" href="#">Back to Celebrity Partners</a>
+  <div class="artist-hero">
+    <img src="https://picsum.photos/seed/rcj-c2-hero/1600/520" alt="Sofia Marchetti">
+    <div class="artist-hero-overlay"></div>
+    <div class="artist-hero-content">
+      <div class="artist-hero-left">
+        <div class="artist-cat">Celebrity Chef</div>
+        <h1>Sofia Marchetti</h1>
+        <div class="artist-hero-tagline">"To taste a place is to truly know it — every dish tells a thousand stories."</div>
+      </div>
+      <div class="artist-hero-stats">
+        <div class="artist-hero-stat"><div class="n">2</div><div class="l">Active Tours</div></div>
+        <div class="artist-hero-stat"><div class="n">3×</div><div class="l">Michelin Stars</div></div>
+        <div class="artist-hero-stat"><div class="n">4</div><div class="l">Cookbooks</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="artist-body">
+    <div class="artist-bio">
+      <h2>The Chef Who <em>Tastes</em> the World</h2>
+      <p>Sofia Marchetti holds three Michelin stars across her restaurants in Florence and Milan, but it is her love of travel and discovery that truly defines her. The daughter of a Florentine fishmonger and a Sicilian pastry chef, Sofia learned early that food is geography — that every dish carries the fingerprint of its landscape.</p>
+      <p>Her Red Carpet Journey experiences are not cooking classes — they are immersive culinary odysseys through the places that have shaped her palate and her philosophy. Guests join her at early-morning fish markets, in the private kitchens of legendary Italian nonnas, and at intimate dinners in centuries-old palazzos.</p>
+      <p>Sofia's tours sell out within hours of opening — each limited to just 12 guests to preserve the intimacy and personal connection that make these experiences genuinely extraordinary.</p>
+      <div class="artist-highlights">
+        <h3>Signature Experiences</h3>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🍝</div><div class="artist-highlight-text"><strong>Private Market to Table Dinners</strong><span>Shop the morning market with Sofia, then cook and dine together in an exclusive setting</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🏛️</div><div class="artist-highlight-text"><strong>Palazzo Private Dinners</strong><span>Multi-course meals prepared by Sofia in historic Venetian and Florentine private estates</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🫒</div><div class="artist-highlight-text"><strong>Producers & Artisans Access</strong><span>Visits to private olive growers, winemakers, and cheese producers closed to the public</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">📖</div><div class="artist-highlight-text"><strong>Exclusive Recipe Book</strong><span>Each guest receives a signed, limited-edition recipe collection from the journey</span></div></div>
+      </div>
+    </div>
+    <div class="artist-sidebar">
+      <div class="artist-sidebar-card">
+        <h4>Quick Facts</h4>
+        <div class="artist-quick-fact"><span class="k">Category</span><span class="v">Celebrity Chef</span></div>
+        <div class="artist-quick-fact"><span class="k">Nationality</span><span class="v">Italian</span></div>
+        <div class="artist-quick-fact"><span class="k">Specialty</span><span class="v">Modern Italian Cuisine</span></div>
+        <div class="artist-quick-fact"><span class="k">Stars</span><span class="v">3× Michelin Stars</span></div>
+        <div class="artist-quick-fact"><span class="k">Active Tours</span><span class="v">2 Experiences</span></div>
+        <div class="artist-quick-fact"><span class="k">Group Size</span><span class="v">Max 12 guests</span></div>
+      </div>
+      <div class="artist-sidebar-card">
+        <h4>Destinations</h4>
+        <p style="font-size:13px;line-height:1.8;color:var(--gray-mid)">🇮🇹 Venice, Italy<br>🇪🇸 Seville, Spain<br>🇫🇷 Lyon, France</p>
+      </div>
+      <div style="margin-top:4px">
+        <button class="btn-primary" style="width:100%;text-align:center;display:block" onclick="showPage('contact')">Inquire About Tours</button>
+        <button class="btn-outline-dark" style="width:100%;text-align:center;display:block;margin-top:10px" onclick="showPage('tours')">Browse All Experiences</button>
+      </div>
+    </div>
+  </div>
+  <div class="artist-tours-section">
+    <h2>Sofia's <em>Active Tours</em></h2>
+    <div class="artist-tours-grid">
+      <div class="tour-list-card">
+        <div class="tour-list-card-top"><img src="https://picsum.photos/seed/rcj-venice/800/400" alt="Venice"></div>
+        <div class="tour-list-info">
+          <div class="badges"><span class="badge badge-red">Culinary</span><span class="badge badge-book">Book Now</span></div>
+          <h3>Venice Through a Culinary Lens</h3>
+          <div class="dest">📍 Venice, Italy</div>
+          <div class="tour-meta">
+            <div class="tour-meta-item"><strong>8 Days</strong>Duration</div>
+            <div class="tour-meta-item"><strong>Max 12</strong>Guests</div>
+          </div>
+          <div class="tour-list-footer">
+            <div class="tour-price"><small>From</small>$12,500</div>
+            <button class="btn-primary" onclick="showPage('contact')">Book Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="tour-list-card">
+        <div class="tour-list-card-top"><img src="https://picsum.photos/seed/rcj-seville/800/400" alt="Seville"></div>
+        <div class="tour-list-info">
+          <div class="badges"><span class="badge badge-red">Culinary</span><span class="badge badge-inquire">Inquire Only</span></div>
+          <h3>Seville: Flavors of Andalusia</h3>
+          <div class="dest">📍 Seville, Spain</div>
+          <div class="tour-meta">
+            <div class="tour-meta-item"><strong>6 Days</strong>Duration</div>
+            <div class="tour-meta-item"><strong>Max 10</strong>Guests</div>
+          </div>
+          <div class="tour-list-footer">
+            <div class="tour-price"><small>From</small>$14,200</div>
+            <button class="btn-primary" onclick="showPage('contact')">Inquire</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="artist-gallery">
+    <h2>Journey <em>Gallery</em></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item tall"><img src="https://picsum.photos/seed/rcj-sg1/600/500" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-sg2/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-sg3/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-sg4/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-sg5/400/240" alt="Gallery"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LEILA -->
+<div id="artist-leila" class="page">
+  <a class="back-btn" onclick="history.back(); return false;" href="#">Back to Celebrity Partners</a>
+  <div class="artist-hero">
+    <img src="https://picsum.photos/seed/rcj-c3-hero/1600/520" alt="Leila Navarro">
+    <div class="artist-hero-overlay"></div>
+    <div class="artist-hero-content">
+      <div class="artist-hero-left">
+        <div class="artist-cat">Actress & Philanthropist</div>
+        <h1>Leila Navarro</h1>
+        <div class="artist-hero-tagline">"Travel stripped away my roles and gave me back myself — I want that for everyone."</div>
+      </div>
+      <div class="artist-hero-stats">
+        <div class="artist-hero-stat"><div class="n">2</div><div class="l">Active Tours</div></div>
+        <div class="artist-hero-stat"><div class="n">BAFTA</div><div class="l">Award Winner</div></div>
+        <div class="artist-hero-stat"><div class="n">12+</div><div class="l">Films</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="artist-body">
+    <div class="artist-bio">
+      <h2>The Actress Who <em>Lives</em> Every Story</h2>
+      <p>BAFTA award-winning actress Leila Navarro has spent her career inhabiting extraordinary worlds — from the streets of Havana to the royal courts of Andalusia. Off screen, she is an equally compelling traveler, humanitarian, and storyteller.</p>
+      <p>Leila's Red Carpet Journey experiences take guests through the Latin American and Iberian destinations closest to her heart — the colonial architecture of Cartagena, the flamenco roots of Seville, the wild Atlantic coastlines of Portugal. She brings the same depth of research and emotional intelligence to travel that she brings to her most powerful roles.</p>
+      <p>These are journeys that change how you see — guided by someone who has devoted her life to understanding the human experience in all its beauty and complexity.</p>
+      <div class="artist-highlights">
+        <h3>Signature Experiences</h3>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🎭</div><div class="artist-highlight-text"><strong>Cultural Storytelling Evenings</strong><span>Leila hosts intimate evenings weaving the destination's stories, myths, and history</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🏘️</div><div class="artist-highlight-text"><strong>Community Immersion Visits</strong><span>Authentic encounters with local artists, craftspeople, and community leaders</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🌊</div><div class="artist-highlight-text"><strong>Coastal Wellness Retreats</strong><span>Morning yoga, meditation, and sea swims in Portugal's most pristine coastal settings</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">💃</div><div class="artist-highlight-text"><strong>Private Flamenco Evening</strong><span>An exclusive tablao flamenco performance with the artists who inspired Leila's most famous role</span></div></div>
+      </div>
+    </div>
+    <div class="artist-sidebar">
+      <div class="artist-sidebar-card">
+        <h4>Quick Facts</h4>
+        <div class="artist-quick-fact"><span class="k">Category</span><span class="v">Actress</span></div>
+        <div class="artist-quick-fact"><span class="k">Nationality</span><span class="v">Colombian–Spanish</span></div>
+        <div class="artist-quick-fact"><span class="k">Genre</span><span class="v">Drama / Arthouse</span></div>
+        <div class="artist-quick-fact"><span class="k">Awards</span><span class="v">BAFTA, Goya Award</span></div>
+        <div class="artist-quick-fact"><span class="k">Active Tours</span><span class="v">2 Experiences</span></div>
+        <div class="artist-quick-fact"><span class="k">Group Size</span><span class="v">Max 10 guests</span></div>
+      </div>
+      <div class="artist-sidebar-card">
+        <h4>Destinations</h4>
+        <p style="font-size:13px;line-height:1.8;color:var(--gray-mid)">🇨🇴 Cartagena, Colombia<br>🇪🇸 Seville, Spain<br>🇵🇹 Alentejo, Portugal</p>
+      </div>
+      <div style="margin-top:4px">
+        <button class="btn-primary" style="width:100%;text-align:center;display:block" onclick="showPage('contact')">Inquire About Tours</button>
+        <button class="btn-outline-dark" style="width:100%;text-align:center;display:block;margin-top:10px" onclick="showPage('tours')">Browse All Experiences</button>
+      </div>
+    </div>
+  </div>
+  <div class="artist-gallery">
+    <h2>Journey <em>Gallery</em></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item tall"><img src="https://picsum.photos/seed/rcj-lg1/600/500" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-lg2/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-lg3/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-lg4/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-lg5/400/240" alt="Gallery"></div>
+    </div>
+  </div>
+</div>
+
+<!-- AMARA, JAMES, CARLOS — compact versions -->
+<div id="artist-amara" class="page">
+  <a class="back-btn" onclick="history.back(); return false;" href="#">Back to Celebrity Partners</a>
+  <div class="artist-hero">
+    <img src="https://picsum.photos/seed/rcj-c4-hero/1600/520" alt="Amara Diallo">
+    <div class="artist-hero-overlay"></div>
+    <div class="artist-hero-content">
+      <div class="artist-hero-left">
+        <div class="artist-cat">Fashion Icon & Designer</div>
+        <h1>Amara Diallo</h1>
+        <div class="artist-hero-tagline">"Style is not what you wear — it is how you inhabit a city."</div>
+      </div>
+      <div class="artist-hero-stats">
+        <div class="artist-hero-stat"><div class="n">3</div><div class="l">Active Tours</div></div>
+        <div class="artist-hero-stat"><div class="n">CFDA</div><div class="l">Award Winner</div></div>
+        <div class="artist-hero-stat"><div class="n">15+</div><div class="l">Years in Fashion</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="artist-body">
+    <div class="artist-bio">
+      <h2>The Icon Who <em>Wears</em> the World</h2>
+      <p>Amara Diallo is one of the most influential voices in global fashion — a Senegalese-French designer and style curator whose work sits at the intersection of heritage and modernity. Her collections have graced the covers of Vogue, Harper's Bazaar, and Elle across 14 countries.</p>
+      <p>Through Red Carpet Journey, Amara opens the doors to the fashion cities that have defined her career — not the tourist-facing catwalks, but the private ateliers, hidden vintage archives, and intimate designer conversations that shape the future of style.</p>
+      <p>Guests travel with Amara to Tokyo, Paris, and Lagos during fashion week seasons, experiencing the industry through the eyes of one of its most powerful insiders.</p>
+      <div class="artist-highlights">
+        <h3>Signature Experiences</h3>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">👗</div><div class="artist-highlight-text"><strong>Private Atelier Visits</strong><span>Behind-the-scenes access to designers and studios closed to the public</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🪡</div><div class="artist-highlight-text"><strong>Personal Styling Session</strong><span>One-on-one styling consultation with Amara — a wardrobe transformation</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🎪</div><div class="artist-highlight-text"><strong>Front Row Fashion Week Access</strong><span>Seats at exclusive shows and access to after-party industry events</span></div></div>
+      </div>
+    </div>
+    <div class="artist-sidebar">
+      <div class="artist-sidebar-card">
+        <h4>Quick Facts</h4>
+        <div class="artist-quick-fact"><span class="k">Category</span><span class="v">Fashion Icon</span></div>
+        <div class="artist-quick-fact"><span class="k">Nationality</span><span class="v">Senegalese–French</span></div>
+        <div class="artist-quick-fact"><span class="k">Active Tours</span><span class="v">3 Experiences</span></div>
+        <div class="artist-quick-fact"><span class="k">Group Size</span><span class="v">Max 10 guests</span></div>
+      </div>
+      <div class="artist-sidebar-card">
+        <h4>Destinations</h4>
+        <p style="font-size:13px;line-height:1.8;color:var(--gray-mid)">🇯🇵 Tokyo, Japan<br>🇫🇷 Paris, France<br>🇳🇬 Lagos, Nigeria</p>
+      </div>
+      <div style="margin-top:4px">
+        <button class="btn-primary" style="width:100%;text-align:center;display:block" onclick="showPage('contact')">Inquire About Tours</button>
+        <button class="btn-outline-dark" style="width:100%;text-align:center;display:block;margin-top:10px" onclick="showPage('tours')">Browse All Experiences</button>
+      </div>
+    </div>
+  </div>
+  <div class="artist-gallery">
+    <h2>Journey <em>Gallery</em></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item tall"><img src="https://picsum.photos/seed/rcj-ag1/600/500" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-ag2/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-ag3/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-ag4/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-ag5/400/240" alt="Gallery"></div>
+    </div>
+  </div>
+</div>
+
+<div id="artist-james" class="page">
+  <a class="back-btn" onclick="history.back(); return false;" href="#">Back to Celebrity Partners</a>
+  <div class="artist-hero">
+    <img src="https://picsum.photos/seed/rcj-c5-hero/1600/520" alt="James O'Brien">
+    <div class="artist-hero-overlay"></div>
+    <div class="artist-hero-content">
+      <div class="artist-hero-left">
+        <div class="artist-cat">Olympic Athlete & Wellness Advocate</div>
+        <h1>James O'Brien</h1>
+        <div class="artist-hero-tagline">"The body was made to move through the world — I've made it my life's work to do so beautifully."</div>
+      </div>
+      <div class="artist-hero-stats">
+        <div class="artist-hero-stat"><div class="n">2</div><div class="l">Active Tours</div></div>
+        <div class="artist-hero-stat"><div class="n">Gold</div><div class="l">Olympic Medal</div></div>
+        <div class="artist-hero-stat"><div class="n">3×</div><div class="l">World Champion</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="artist-body">
+    <div class="artist-bio">
+      <h2>The Champion Who <em>Moves</em> the World</h2>
+      <p>James O'Brien is an Olympic gold medalist and three-time world triathlon champion who has raced on every continent. Renowned as much for his philosophical approach to athletic performance as for his achievements, James has become one of the most sought-after wellness voices in the world.</p>
+      <p>His Red Carpet Journey experiences are built for those who want to explore the world's most spectacular landscapes on their own terms — through hiking, cycling, swimming, and mindful movement that connects body to place in the most profound way.</p>
+      <p>Whether trekking through the Swiss Alps, cycling the coastal paths of New Zealand's South Island, or practicing sunrise yoga on a Patagonian glacial moraine, every James O'Brien journey redefines what it means to be truly present in a destination.</p>
+      <div class="artist-highlights">
+        <h3>Signature Experiences</h3>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🏔️</div><div class="artist-highlight-text"><strong>Alpine Performance Hiking</strong><span>Guided high-altitude treks with James through the Swiss Alps' most dramatic terrain</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🧘</div><div class="artist-highlight-text"><strong>Mindful Movement Sessions</strong><span>Daily movement practices — yoga, breathwork, and meditation in extraordinary natural settings</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🚴</div><div class="artist-highlight-text"><strong>Coastal Cycling Expeditions</strong><span>Curated cycling routes through New Zealand's most scenic and secluded coastlines</span></div></div>
+      </div>
+    </div>
+    <div class="artist-sidebar">
+      <div class="artist-sidebar-card">
+        <h4>Quick Facts</h4>
+        <div class="artist-quick-fact"><span class="k">Category</span><span class="v">Athlete</span></div>
+        <div class="artist-quick-fact"><span class="k">Sport</span><span class="v">Triathlon</span></div>
+        <div class="artist-quick-fact"><span class="k">Active Tours</span><span class="v">2 Experiences</span></div>
+        <div class="artist-quick-fact"><span class="k">Group Size</span><span class="v">Max 10 guests</span></div>
+      </div>
+      <div class="artist-sidebar-card">
+        <h4>Destinations</h4>
+        <p style="font-size:13px;line-height:1.8;color:var(--gray-mid)">🇨🇭 Swiss Alps<br>🇳🇿 New Zealand<br>🇦🇷 Patagonia</p>
+      </div>
+      <div style="margin-top:4px">
+        <button class="btn-primary" style="width:100%;text-align:center;display:block" onclick="showPage('contact')">Inquire About Tours</button>
+        <button class="btn-outline-dark" style="width:100%;text-align:center;display:block;margin-top:10px" onclick="showPage('tours')">Browse All Experiences</button>
+      </div>
+    </div>
+  </div>
+  <div class="artist-gallery">
+    <h2>Journey <em>Gallery</em></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item tall"><img src="https://picsum.photos/seed/rcj-jg1/600/500" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-jg2/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-jg3/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-jg4/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-jg5/400/240" alt="Gallery"></div>
+    </div>
+  </div>
+</div>
+
+<div id="artist-carlos" class="page">
+  <a class="back-btn" onclick="history.back(); return false;" href="#">Back to Celebrity Partners</a>
+  <div class="artist-hero">
+    <img src="https://picsum.photos/seed/rcj-c6-hero/1600/520" alt="Carlos Vega">
+    <div class="artist-hero-overlay"></div>
+    <div class="artist-hero-content">
+      <div class="artist-hero-left">
+        <div class="artist-cat">Film Director & Storyteller</div>
+        <h1>Carlos Vega</h1>
+        <div class="artist-hero-tagline">"Every landscape is a script waiting to be read — I want to teach you to read them."</div>
+      </div>
+      <div class="artist-hero-stats">
+        <div class="artist-hero-stat"><div class="n">1</div><div class="l">Active Tour</div></div>
+        <div class="artist-hero-stat"><div class="n">Cannes</div><div class="l">Jury Prize</div></div>
+        <div class="artist-hero-stat"><div class="n">8</div><div class="l">Feature Films</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="artist-body">
+    <div class="artist-bio">
+      <h2>The Director Who <em>Frames</em> the World</h2>
+      <p>Carlos Vega is a Cannes Jury Prize-winning director whose films have been celebrated for their extraordinary sense of place — his Morocco trilogy is considered one of the most visually stunning works in contemporary cinema. A Mexico City native who has spent decades traveling the Arab world, Vega possesses a deep, scholar-level knowledge of Moroccan history, architecture, and culture.</p>
+      <p>His Red Carpet Journey experience is singular — a 9-day odyssey through Morocco that transforms how guests perceive landscape, light, and human life. Carlos teaches the art of seeing: how a filmmaker composes a shot, reads a city's visual language, and finds the story hidden in every corner.</p>
+      <div class="artist-highlights">
+        <h3>Signature Experiences</h3>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🎬</div><div class="artist-highlight-text"><strong>Film Location Tours</strong><span>Private visits to the legendary Moroccan locations featured in Carlos's award-winning trilogy</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">🌙</div><div class="artist-highlight-text"><strong>Sahara Desert Screenings</strong><span>Open-air film screenings under the stars in the Sahara, with Carlos's personal commentary</span></div></div>
+        <div class="artist-highlight-item"><div class="artist-highlight-icon">📸</div><div class="artist-highlight-text"><strong>Visual Storytelling Masterclass</strong><span>A half-day workshop on how to see and capture place through a filmmaker's eye</span></div></div>
+      </div>
+    </div>
+    <div class="artist-sidebar">
+      <div class="artist-sidebar-card">
+        <h4>Quick Facts</h4>
+        <div class="artist-quick-fact"><span class="k">Category</span><span class="v">Film Director</span></div>
+        <div class="artist-quick-fact"><span class="k">Nationality</span><span class="v">Mexican</span></div>
+        <div class="artist-quick-fact"><span class="k">Active Tours</span><span class="v">1 Experience</span></div>
+        <div class="artist-quick-fact"><span class="k">Group Size</span><span class="v">Max 14 guests</span></div>
+      </div>
+      <div class="artist-sidebar-card">
+        <h4>Destinations</h4>
+        <p style="font-size:13px;line-height:1.8;color:var(--gray-mid)">🇲🇦 Marrakech, Morocco<br>🇲🇦 Sahara Desert<br>🇲🇦 Atlas Mountains</p>
+      </div>
+      <div style="margin-top:4px">
+        <button class="btn-primary" style="width:100%;text-align:center;display:block" onclick="showPage('contact')">Inquire About Tours</button>
+        <button class="btn-outline-dark" style="width:100%;text-align:center;display:block;margin-top:10px" onclick="showPage('tours')">Browse All Experiences</button>
+      </div>
+    </div>
+  </div>
+  <div class="artist-gallery">
+    <h2>Journey <em>Gallery</em></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item tall"><img src="https://picsum.photos/seed/rcj-cg1/600/500" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-cg2/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-cg3/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-cg4/400/240" alt="Gallery"></div>
+      <div class="gallery-item"><img src="https://picsum.photos/seed/rcj-cg5/400/240" alt="Gallery"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ ABOUT ═══════════════════ -->
+<div id="about" class="page">
+  <div class="page-hero">
+    <img src="https://picsum.photos/seed/rcj-about-hero/1600/400" alt="About">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content"><h1>Our <em>Story</em></h1><p>Two decades of excellence, reimagined for the extraordinary traveler</p></div>
+  </div>
+  <section class="about-story">
+    <div class="about-story-text">
+      <h2>Travel Should Feel Like<br><em>a Red Carpet Moment</em></h2>
+      <p>Red Carpet Journey was born from a simple but radical belief: that travel, at its finest, should not just take you to extraordinary places — it should surround you with extraordinary people.</p>
+      <p>Built on the foundation of TGI Tours Inc., a globally recognized IATA-certified travel operator with over 20 years of expertise in Mediterranean and international travel, Red Carpet Journey represents our most ambitious vision yet.</p>
+      <p>Our Managing Director brings over 25 years of deep industry relationships, IATA certification, and a passion for crafting experiences that transcend the ordinary. The connections forged through 90EVENTS — our entertainment division — give us unparalleled access to top musicians, artists, and cultural icons worldwide.</p>
+      <button class="btn-primary" onclick="showPage('contact')" style="margin-top:10px">Begin Your Journey</button>
+    </div>
+    <div class="about-visuals">
+      <img src="https://picsum.photos/seed/rcj-about1/700/320" alt="Luxury">
+      <img src="https://picsum.photos/seed/rcj-about2/700/180" alt="Travel">
+    </div>
+  </section>
+  <div class="about-quote">
+    <blockquote>
+      The world's most extraordinary destinations deserve to be experienced alongside the world's most extraordinary people.
+      <cite>— Managing Director · Red Carpet Journey / TGI Tours Inc.</cite>
+    </blockquote>
+  </div>
+  <div class="about-trust">
+    <div class="trust-item"><span class="trust-icon">✈️</span><h4>IATA Certified</h4><p>Fully certified international travel operator with 20+ years of trusted global operations.</p></div>
+    <div class="trust-item"><span class="trust-icon">🌍</span><h4>Global Network</h4><p>Established partnerships across 60+ destinations in Europe, Asia, Americas, Africa, and the Middle East.</p></div>
+    <div class="trust-item"><span class="trust-icon">⭐</span><h4>Celebrity Access</h4><p>Authentic relationships with 40+ global celebrities through our 90EVENTS entertainment division.</p></div>
+    <div class="trust-item"><span class="trust-icon">🛡️</span><h4>Concierge Support</h4><p>24/7 dedicated concierge service before, during, and after every Red Carpet Journey experience.</p></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CONTACT ═══════════════════ -->
+<div id="contact" class="page">
+  <div class="page-hero">
+    <img src="https://picsum.photos/seed/rcj-contact-hero/1600/400" alt="Contact">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content"><h1>Begin Your <em>Journey</em></h1><p>Our concierge team is ready to craft your perfect experience</p></div>
+  </div>
+  <div class="contact-layout">
+    <div class="contact-info">
+      <h2>Let's Create Something <em>Extraordinary</em></h2>
+      <p>Whether you're ready to book, need more information, or want to design a custom private experience — our team is here. We typically respond within 4 business hours.</p>
+      <div class="contact-detail"><div class="contact-detail-icon">📞</div><div class="contact-detail-text"><strong>Phone / WhatsApp</strong><span>+1 (201) 000-0000</span></div></div>
+      <div class="contact-detail"><div class="contact-detail-icon">✉️</div><div class="contact-detail-text"><strong>Email</strong><span>concierge@redcarpetjourney.com</span></div></div>
+      <div class="contact-detail"><div class="contact-detail-icon">📍</div><div class="contact-detail-text"><strong>Office</strong><span>Cliffside Park, New Jersey, USA</span></div></div>
+      <div class="contact-detail"><div class="contact-detail-icon">⏱️</div><div class="contact-detail-text"><strong>Response Time</strong><span>Within 4 business hours</span></div></div>
+    </div>
+    <div class="contact-form-wrap">
+      <div class="form-title">Send an Inquiry</div>
+      <div class="form-sub">Select the type of inquiry below to get started</div>
+      <div class="form-type-toggle">
+        <button class="form-type-btn active" onclick="toggleFormType(this)">General Inquiry</button>
+        <button class="form-type-btn" onclick="toggleFormType(this)">Private Group / Corporate</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Your first name"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Your last name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+1 (000) 000-0000"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Experience of Interest</label>
+          <select>
+            <option>Select an experience...</option>
+            <option>Venice Culinary Lens — Sofia Marchetti</option>
+            <option>Santorini Sunset Sessions — Marco A. Rivera</option>
+            <option>Tokyo Fashion Week — Amara Diallo</option>
+            <option>Morocco Filmmaker's Eye — Carlos Vega</option>
+            <option>Custom / Private Experience</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Number of Guests</label>
+          <select>
+            <option>1–2 Guests</option>
+            <option>3–5 Guests</option>
+            <option>6–10 Guests</option>
+            <option>10+ Guests (Corporate)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your ideal experience, preferred dates, and any special requests..."></textarea></div>
+      <button class="btn-primary" style="width:100%;text-align:center;display:block">Send Inquiry</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-logo"><div class="li"></div><span>Red Carpet <em>Journey</em></span></div>
+      <p>The world's most exclusive celebrity-hosted travel experiences. Crafted for those who demand the extraordinary.</p>
+      <div class="footer-social"><a href="#">in</a><a href="#">𝕏</a><a href="#">ig</a><a href="#">f</a></div>
+    </div>
+    <div class="footer-col">
+      <h4>Experiences</h4>
+      <ul>
+        <li><a onclick="showPage('tours')">All Tours</a></li>
+        <li><a onclick="showPage('tours')">Music & Arts</a></li>
+        <li><a onclick="showPage('tours')">Culinary</a></li>
+        <li><a onclick="showPage('tours')">Film & Fashion</a></li>
+        <li><a onclick="showPage('tours')">Sport & Adventure</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Partners</h4>
+      <ul>
+        <li><a onclick="showArtist('marco')">Marco A. Rivera</a></li>
+        <li><a onclick="showArtist('sofia')">Sofia Marchetti</a></li>
+        <li><a onclick="showArtist('amara')">Amara Diallo</a></li>
+        <li><a onclick="showArtist('james')">James O'Brien</a></li>
+        <li><a onclick="showArtist('carlos')">Carlos Vega</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Red Carpet Journey. All rights reserved.</p>
+    <p class="tgi">A <span>TGI Tours Inc.</span> Brand · IATA Certified · Est. 2005</p>
+  </div>
+</footer>
+
+<script>
+  var pageHistory = ['home'];
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+    pageHistory.push(id);
+    initFadeIns();
+  }
+
+  function showArtist(slug) {
+    showPage('artist-' + slug);
+  }
+
+  // Back button
+  document.querySelectorAll('.back-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      pageHistory.pop();
+      var prev = pageHistory[pageHistory.length - 1] || 'celebrities';
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(prev).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+
+  function setFilter(el) {
+    el.closest('[class*="filter"]').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function toggleFormType(el) {
+    document.querySelectorAll('.form-type-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function initFadeIns() {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, {threshold:0.08});
+    document.querySelectorAll('.fade-in:not(.visible)').forEach(el => obs.observe(el));
+  }
+  initFadeIns();
+
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    if(window.scrollY > 50) {
+      nav.style.padding = '14px 60px';
+      nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.07)';
+    } else {
+      nav.style.padding = '22px 60px';
+      nav.style.boxShadow = 'none';
+    }
+  });
+</script>
+</body>
+</html>
