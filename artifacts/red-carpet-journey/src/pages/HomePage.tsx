@@ -73,39 +73,53 @@ export default function HomePage({ showPage, showArtist }: Props) {
 
       // ── MANIFESTO STICKY SECTION ──────────────────────────────
       // Each panel fades in/out while section is pinned
+      // ── MANIFESTO STICKY SECTION ──────────────────────────────
       const manifesto = document.querySelector<HTMLElement>(".manifesto-section");
       const panels = document.querySelectorAll<HTMLElement>(".manifesto-panel");
 
-      if (manifesto && panels.length) {
-        const totalHeight = window.innerHeight * (panels.length + 1);
+      // Recommended version — replace the whole manifesto logic with this:
 
-        ScrollTrigger.create({
-          trigger: manifesto,
-          start: "top top",
-          end: `+=${totalHeight}`,
-          pin: true,
-          pinSpacing: true,
-          anticipatePin: 1,
+      if (manifesto && panels.length > 0) {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: manifesto,
+            start: "top top",
+            end: `+=${window.innerHeight * (panels.length + 1)}`,
+            pin: true,
+            scrub: 1.2,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          }
         });
 
         panels.forEach((panel, i) => {
-          gsap.fromTo(
+          // Hide all except first initially
+          if (i !== 0) gsap.set(panel, { opacity: 0, y: 50 });
+
+          tl.to(
             panel,
-            { opacity: 0, y: 60 },
             {
               opacity: 1,
               y: 0,
-              duration: 0.001,
-              ease: "none",
-              scrollTrigger: {
-                trigger: manifesto,
-                start: `top+=${i * window.innerHeight * 0.85} top`,
-                end: `top+=${(i + 1) * window.innerHeight * 0.85} top`,
-                scrub: 0.5,
-                toggleActions: "play reverse play reverse",
-              },
-            }
+              duration: 1,
+              ease: "power2.inOut",
+            },
+            i // start each animation at integer positions on the timeline
           );
+
+          // Fade out previous panel (except the last one)
+          if (i < panels.length - 1) {
+            tl.to(
+              panels[i],
+              {
+                opacity: 0,
+                y: -30,
+                duration: 0.8,
+                ease: "power2.inOut",
+              },
+              i + 0.6 // start fading out a bit before next one fully appears
+            );
+          }
         });
       }
 

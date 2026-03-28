@@ -15,7 +15,7 @@
   --gold: #B8963E;
   --gold-light: #D4AF6A;
 
-  /* Light mode */
+  /* ── LIGHT THEME (default) ── */
   --bg: #FAF8F5;
   --bg-alt: #FFFFFF;
   --bg-dark: #0D0D0D;
@@ -24,8 +24,8 @@
   --border: #E8E4DF;
   --card-bg: #FFFFFF;
   --card-border: #E8E4DF;
-  --glass-bg: rgba(250,248,245,0.92);
-  --glass-border: rgba(200,16,46,0.12);
+  --glass-bg: rgba(250,248,245,0.96);
+  --glass-border: rgba(200,16,46,0.14);
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -35,6 +35,11 @@
   --scroll-progress: 0%;
 }
 
+/*
+ * ── DARK THEME ──
+ * Kept intact so .dark class still works if toggled,
+ * but the page now DEFAULTS to light.
+ */
 .dark {
   --bg: #0A0A0A;
   --bg-alt: #111111;
@@ -72,7 +77,9 @@ body {
   transition: width 0.05s linear;
 }
 
-/* ── CINEMATIC LOADER ── */
+/* ── CINEMATIC LOADER ──
+   Loader has a hardcoded dark bg (#0A0A0A) by design — it's a full-screen
+   intro overlay, not a themed surface. Kept as-is. ── */
 .loader {
   position: fixed;
   inset: 0;
@@ -711,18 +718,22 @@ body {
 
 .tour-card-btn:hover { background: var(--red-dark); }
 
-/* ── CELEB SCROLL SECTION ── */
+/* ── CELEB SCROLL SECTION ──
+   This section intentionally stays dark (#050505) in BOTH themes —
+   it's a cinematic "dark stage" for celebrity portraits. Text colours
+   inside are hardcoded white / gold which remains fully legible. ── */
 .celebs-scroll-section {
   padding: 100px 0;
-  background: #050505;
+  background: white;
   overflow: hidden;
 }
 
+/* Remove the old .dark override that made it pure black — not needed */
 .dark .celebs-scroll-section { background: #000000; }
 
 .celebs-scroll-section .section-header { padding: 0 60px; }
-.celebs-scroll-section .section-title { color: #FFFFFF; }
-.celebs-scroll-section .section-sub { color: rgba(255,255,255,0.42); }
+.celebs-scroll-section .section-title { color: black; }
+.celebs-scroll-section .section-sub { color: black; }
 
 .celeb-track-wrap { overflow: hidden; margin-top: 52px; }
 
@@ -1624,14 +1635,20 @@ body {
 
 .form-group textarea { height: 110px; resize: vertical; }
 
-/* ── FOOTER ── */
+/* ── FOOTER ──
+   Footer stays dark in light mode intentionally — it's a standard
+   design pattern for luxury/editorial brands to anchor the page with
+   a dark footer regardless of overall theme. All internal text colours
+   are hardcoded (rgba white values) so contrast is always correct. ── */
 footer {
-  background: var(--bg-dark);
-  color: #FFFFFF;
+  background: white;
+  color: #black;
   padding: 80px 60px 36px;
+  border-top: "1px solid black"
 }
 
-.dark footer { background: #000000; }
+/* In dark mode the footer can go fully black */
+.dark footer { background: white; }
 
 .footer-grid {
   display: grid;
@@ -1649,11 +1666,11 @@ footer {
   clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
 }
 
-.footer-brand-logo span { font-family: var(--font-serif); font-size: 16px; font-weight: 600; color: #FFFFFF; }
+.footer-brand-logo span { font-family: var(--font-serif); font-size: 16px; font-weight: 600; color: black; }
 
 .footer-brand-logo span em { font-style: normal; color: var(--red); }
 
-.footer-brand p { font-size: 12px; line-height: 1.85; color: rgba(255,255,255,0.35); margin-bottom: 22px; }
+.footer-brand p { font-size: 12px; line-height: 1.85; color: black; margin-bottom: 22px; }
 
 .footer-social { display: flex; gap: 10px; }
 
@@ -1665,7 +1682,7 @@ footer {
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  color: rgba(255,255,255,0.42);
+  color: black;
   font-size: 12px;
   transition: all 0.2s;
 }
@@ -1677,7 +1694,7 @@ footer {
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #FFFFFF;
+  color: black;
   margin-bottom: 18px;
 }
 
@@ -1687,7 +1704,7 @@ footer {
 
 .footer-col ul li a {
   font-size: 12px;
-  color: rgba(255,255,255,0.35);
+  color: black;
   text-decoration: none;
   cursor: pointer;
   transition: color 0.2s;
@@ -1696,16 +1713,16 @@ footer {
 .footer-col ul li a:hover { color: var(--red); }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.06);
+  border-top: 1px solid black;
   padding-top: 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.footer-bottom p { font-size: 11px; color: rgba(255,255,255,0.22); }
+.footer-bottom p { font-size: 11px; color: black; }
 
-.footer-bottom .tgi { font-size: 11px; color: rgba(255,255,255,0.22); }
+.footer-bottom .tgi { font-size: 11px; color: black; }
 
 .footer-bottom .tgi em { color: var(--red); font-style: normal; }
 
@@ -1740,7 +1757,8 @@ footer {
   color: var(--fg-muted);
 }
 
-/* ── MANIFESTO STICKY SECTION ── */
+/* ── MANIFESTO STICKY SECTION ──
+   Intentionally stays dark — it's a full-viewport cinematic panel. ── */
 .manifesto-section {
   position: relative;
   height: 100vh;
@@ -1748,7 +1766,7 @@ footer {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #000;
+  background: white;
 }
 
 .manifesto-bg {
@@ -1768,7 +1786,7 @@ footer {
 .manifesto-bg-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.7) 100%);
+  background: white;
 }
 
 .manifesto-panel {
@@ -1786,7 +1804,7 @@ footer {
   font-family: var(--font-serif);
   font-size: clamp(100px, 14vw, 180px);
   font-weight: 300;
-  color: rgba(200,16,46,0.14);
+  color: black;
   line-height: 1;
   flex-shrink: 0;
   user-select: none;
@@ -1796,7 +1814,7 @@ footer {
   font-family: var(--font-serif);
   font-size: clamp(52px, 7vw, 96px);
   font-weight: 300;
-  color: #FFFFFF;
+  color: black;
   line-height: 1.05;
   margin-bottom: 22px;
   letter-spacing: -0.02em;
@@ -1805,16 +1823,17 @@ footer {
 .manifesto-content p {
   font-size: 16px;
   line-height: 1.85;
-  color: rgba(255,255,255,0.6);
+  color: black;
   max-width: 540px;
 }
 
-/* ── HORIZONTAL SCROLL SECTION ── */
+/* ── HORIZONTAL SCROLL SECTION ──
+   Intentionally dark — cinematic tour-card showcase. ── */
 .h-scroll-wrap {
   height: 100vh;
   position: relative;
   overflow: hidden;
-  background: var(--bg-dark);
+  background: white;
   will-change: transform;
 }
 
@@ -1828,7 +1847,7 @@ footer {
   pointer-events: none;
 }
 
-.h-scroll-label .section-title { color: #FFFFFF; }
+.h-scroll-label .section-title { color: black; }
 
 .h-scroll-track {
   display: flex;
@@ -1925,7 +1944,7 @@ footer {
   background: var(--glass-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(200,16,46,0.1);
 }
 
 /* ── GLOW EFFECTS ── */

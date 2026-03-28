@@ -64,9 +64,9 @@ export default function Nav({ currentPage, showPage, isDark, toggleTheme }: NavP
         </li>
       </ul>
       <div className="nav-right">
-        <button className="nav-theme-btn" onClick={toggleTheme} aria-label="Toggle theme">
+        {/* <button className="nav-theme-btn" onClick={toggleTheme} aria-label="Toggle theme">
           {isDark ? "☀" : "◐"}
-        </button>
+        </button> */}
         <button className="nav-cta" onClick={() => showPage("contact")}>
           Inquire Now
         </button>
