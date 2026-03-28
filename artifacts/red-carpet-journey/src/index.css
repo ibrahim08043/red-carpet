@@ -2024,11 +2024,9 @@ footer {
   background: #070502;
 }
 
-/* ── SECTION-3D: perspective wrapper for rotateX scroll entries ── */
-.section-3d {
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
-}
+/* ── SECTION-3D: GSAP applies rotateX via inline style; no CSS needed ── */
+/* Removed preserve-3d + will-change — they create stacking contexts
+   that break z-index / sticky / positioned children. */
 
 /* ── PERFORMANCE: GPU COMPOSITING HINTS ── */
 .hero-bg-img,

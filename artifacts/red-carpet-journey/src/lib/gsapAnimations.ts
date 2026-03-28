@@ -308,8 +308,8 @@ export function initVelocityTilt(selector: string) {
 }
 
 // ── 3D PERSPECTIVE SCROLL ENTRIES ─────────────────────────────
-// Sections rotate from -15deg to 0 on X axis as they scroll in.
-// Gives an Apple-style "rising from depth" feeling.
+// Uses GSAP's transformPerspective (inline on element, no parent
+// stacking context) so sticky/fixed children stay unaffected.
 export function init3DScrollEntries(selector: string = ".section-3d") {
   const isMobile = window.matchMedia("(max-width: 768px)").matches;
   if (isMobile) {
@@ -318,23 +318,18 @@ export function init3DScrollEntries(selector: string = ".section-3d") {
   }
 
   document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
-    const wrapper = el.parentElement;
-    if (wrapper) wrapper.style.perspective = "1200px";
-    el.style.transformOrigin = "top center";
-
     gsap.fromTo(
       el,
-      { opacity: 0, rotateX: -18, y: 60, scale: 0.96 },
+      { opacity: 0, y: 55, transformPerspective: 900, rotateX: -12 },
       {
         opacity: 1,
-        rotateX: 0,
         y: 0,
-        scale: 1,
-        duration: 1.1,
+        rotateX: 0,
+        duration: 1.0,
         ease: "power3.out",
         scrollTrigger: {
           trigger: el,
-          start: "top 87%",
+          start: "top 88%",
           once: true,
         },
       }
@@ -371,14 +366,13 @@ export function init3DCardFlipIn(selector: string) {
   if (isMobile) return;
 
   document.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
-    if (el.parentElement) el.parentElement.style.perspective = "1000px";
     gsap.fromTo(
       el,
-      { opacity: 0, rotateY: i % 2 === 0 ? -25 : 25, z: -80 },
+      { opacity: 0, transformPerspective: 900, rotateY: i % 2 === 0 ? -18 : 18, y: 30 },
       {
         opacity: 1,
         rotateY: 0,
-        z: 0,
+        y: 0,
         duration: 0.9,
         ease: "power3.out",
         scrollTrigger: {
@@ -414,6 +408,7 @@ export function init3DImageScroll(selector: string) {
 }
 
 // ── 3D HERO DEPTH — hero text retreats into Z on scroll ─────────
+// Uses transformPerspective inline (no parent stacking context).
 export function initHero3DDepth() {
   const hero = document.querySelector<HTMLElement>(".hero");
   const h1 = document.querySelector<HTMLElement>(".hero h1");
@@ -422,20 +417,18 @@ export function initHero3DDepth() {
   const btns = document.querySelector<HTMLElement>(".hero-btns");
   if (!hero) return;
 
-  hero.style.perspective = "900px";
-
   [h1, tag, p, btns].forEach((el, i) => {
     if (!el) return;
-    el.style.transformOrigin = "center bottom";
     gsap.to(el, {
-      z: -(i + 1) * 28,
       opacity: 0,
+      y: -(i + 1) * 18,
+      scale: 0.96,
       ease: "none",
       scrollTrigger: {
         trigger: hero,
-        start: "10% top",
-        end: "75% top",
-        scrub: 1.2,
+        start: "15% top",
+        end: "70% top",
+        scrub: 1.4,
       },
     });
   });
@@ -449,10 +442,9 @@ export function init3DStatBoxes(selector: string = ".brand-stat") {
   document.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
     gsap.fromTo(
       el,
-      { opacity: 0, z: -60, y: 30, rotateX: -12 },
+      { opacity: 0, y: 35, transformPerspective: 800, rotateX: -10 },
       {
         opacity: 1,
-        z: 0,
         y: 0,
         rotateX: 0,
         duration: 0.8,
@@ -465,7 +457,6 @@ export function init3DStatBoxes(selector: string = ".brand-stat") {
         },
       }
     );
-    if (el.parentElement) el.parentElement.style.perspective = "800px";
   });
 }
 
