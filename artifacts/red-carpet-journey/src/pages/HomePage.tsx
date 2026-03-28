@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { type PageId, type ArtistSlug } from "@/App";
 import ThreeCanvas from "@/components/ThreeCanvas";
 import ScrollCanvas from "@/components/ScrollCanvas";
+import VideoScrollSection from "@/components/VideoScrollSection";
 import {
   initHeroParallax,
   initSectionReveal,
@@ -11,9 +12,14 @@ import {
   initBrandStatement,
   initNavScroll,
   initVelocityTilt,
+  init3DScrollEntries,
+  init3DCardFlipIn,
+  init3DStatBoxes,
+  initHero3DDepth,
   gsap,
   ScrollTrigger,
 } from "@/lib/gsapAnimations";
+import { applyTiltAll } from "@/lib/tilt";
 
 interface Props {
   showPage: (id: PageId) => void;
@@ -46,38 +52,36 @@ const MANIFESTO_LINES = [
   { num: "03", title: "Craft", body: "20 years of global operations behind every booking. Nothing is left to chance. Everything is left to wonder." },
 ];
 
+// Video scroll panels — journey narrative
+const HOME_VIDEO_PANELS = [
+  { sub: "The Experience", title: "Every Journey Begins with|Wonder|", body: "We place you at the heart of the world's most extraordinary destinations." },
+  { sub: "The Access", title: "Doors That Open for|No One Else|", body: "Private ateliers, after-hours museums, clifftop dinners reserved for a chosen few." },
+  { sub: "The Icons", title: "Travel Beside the|World's Greatest|", body: "Grammy winners, Michelin chefs, Olympic champions — your personal hosts." },
+];
+
 export default function HomePage({ showPage, showArtist }: Props) {
   const pageRef = useRef<HTMLDivElement>(null);
-  const manifestoRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      // HERO SCROLL ANIMATION
       initHeroParallax(".hero-bg-img", ".hero-content");
-
-      // NAV HIDE/SHOW
       initNavScroll();
-
-      // SECTION REVEALS
       initSectionReveal(".reveal");
-
-      // STAGGER TOUR CARDS
       staggerReveal(".tours-grid", ".tour-card");
       initTourCards();
-
-      // BRAND STATEMENT PARALLAX + DEPTH
       initBrandStatement();
-
-      // VELOCITY TILT on tour cards
       initVelocityTilt(".tour-card");
+      initHero3DDepth();
+      init3DScrollEntries(".section-3d");
+      init3DCardFlipIn(".step");
+      init3DStatBoxes(".brand-stat");
 
-      // ── MANIFESTO STICKY SECTION ──────────────────────────────
-      // Each panel fades in/out while section is pinned
-      // ── MANIFESTO STICKY SECTION ──────────────────────────────
+      // 3D tilt on tour and celeb cards
+      const cleanupTilt = applyTiltAll(".h-tour-card", { maxTilt: 10, scale: 1.03, glareOpacity: 0.12 });
+
+      // ── MANIFESTO STICKY ──────────────────────────────────────
       const manifesto = document.querySelector<HTMLElement>(".manifesto-section");
       const panels = document.querySelectorAll<HTMLElement>(".manifesto-panel");
-
-      // Recommended version — replace the whole manifesto logic with this:
 
       if (manifesto && panels.length > 0) {
         const tl = gsap.timeline({
@@ -93,32 +97,10 @@ export default function HomePage({ showPage, showArtist }: Props) {
         });
 
         panels.forEach((panel, i) => {
-          // Hide all except first initially
           if (i !== 0) gsap.set(panel, { opacity: 0, y: 50 });
-
-          tl.to(
-            panel,
-            {
-              opacity: 1,
-              y: 0,
-              duration: 1,
-              ease: "power2.inOut",
-            },
-            i // start each animation at integer positions on the timeline
-          );
-
-          // Fade out previous panel (except the last one)
+          tl.to(panel, { opacity: 1, y: 0, duration: 1, ease: "power2.inOut" }, i);
           if (i < panels.length - 1) {
-            tl.to(
-              panels[i],
-              {
-                opacity: 0,
-                y: -30,
-                duration: 0.8,
-                ease: "power2.inOut",
-              },
-              i + 0.6 // start fading out a bit before next one fully appears
-            );
+            tl.to(panels[i], { opacity: 0, y: -30, duration: 0.8, ease: "power2.inOut" }, i + 0.6);
           }
         });
       }
@@ -144,28 +126,33 @@ export default function HomePage({ showPage, showArtist }: Props) {
         }
       }
 
-      // ── STATS COUNTER ANIMATION ───────────────────────────────
+      // ── STATS COUNTER ─────────────────────────────────────────
       document.querySelectorAll<HTMLElement>(".count-up").forEach((el) => {
         const end = parseInt(el.dataset.end || "0", 10);
         const suffix = el.dataset.suffix || "";
         const obj = { val: 0 };
         gsap.fromTo(obj, { val: 0 }, {
-          val: end,
-          duration: 2.2,
-          ease: "power2.out",
+          val: end, duration: 2.2, ease: "power2.out",
           onUpdate() { el.textContent = Math.round(obj.val) + suffix; },
           scrollTrigger: { trigger: el, start: "top 85%", once: true },
         });
       });
 
-      // ── CELEB CARDS STAGGER ───────────────────────────────────
+      // ── CELEB CARDS ───────────────────────────────────────────
       const celebCards = document.querySelectorAll<HTMLElement>(".celeb-card");
       gsap.fromTo(celebCards, { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.05, scrollTrigger: { trigger: ".celeb-track-wrap", start: "top 85%", once: true } });
 
-      // ── NEWSLETTER REVEAL ─────────────────────────────────────
+      // ── NEWSLETTER ────────────────────────────────────────────
       gsap.fromTo(".newsletter h2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".newsletter", start: "top 80%", once: true } });
       gsap.fromTo(".newsletter-form", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, delay: 0.3, ease: "power3.out", scrollTrigger: { trigger: ".newsletter", start: "top 80%", once: true } });
 
+      // ── HOW IT WORKS 3D ───────────────────────────────────────
+      gsap.fromTo(".steps-grid .step", { opacity: 0, y: 50, rotateX: -12 }, {
+        opacity: 1, y: 0, rotateX: 0, duration: 0.9, stagger: 0.15, ease: "power3.out",
+        scrollTrigger: { trigger: ".steps-grid", start: "top 80%", once: true },
+      });
+
+      return () => { cleanupTilt(); };
     }, 150);
 
     return () => {
@@ -179,42 +166,22 @@ export default function HomePage({ showPage, showArtist }: Props) {
 
       {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="hero" id="hero-section">
-        <img
-          className="hero-bg-img"
-          src="https://picsum.photos/seed/rcj-hero/1800/1000"
-          alt="Luxury travel hero"
-          loading="eager"
-        />
+        <img className="hero-bg-img" src="https://picsum.photos/seed/rcj-hero/1800/1000" alt="Luxury travel hero" loading="eager" />
         <div className="hero-overlay" />
-
-        {/* SCROLL-CONTROLLED CANVAS — tied to scroll position */}
         <ScrollCanvas />
-
-        {/* THREE.JS 3D OBJECT */}
         <ThreeCanvas />
-
         <div className="hero-content">
           <div className="hero-tag">
             <div className="hero-tag-line" />
             <span>Luxury Celebrity Travel</span>
           </div>
-          <h1>
-            Travel <em>Beyond</em>
-            <br />the Ordinary
-          </h1>
-          <p>
-            Experience the world's most extraordinary destinations alongside acclaimed musicians, celebrated chefs, award-winning actors, and iconic athletes. Every journey, a memory of a lifetime.
-          </p>
+          <h1>Travel <em>Beyond</em><br />the Ordinary</h1>
+          <p>Experience the world's most extraordinary destinations alongside acclaimed musicians, celebrated chefs, award-winning actors, and iconic athletes.</p>
           <div className="hero-btns">
-            <button className="btn-primary" onClick={() => showPage("tours")}>
-              Explore Experiences
-            </button>
-            <button className="btn-outline" onClick={() => showPage("celebrities")}>
-              Our Celebrity Partners
-            </button>
+            <button className="btn-primary" onClick={() => showPage("tours")}>Explore Experiences</button>
+            <button className="btn-outline" onClick={() => showPage("celebrities")}>Our Celebrity Partners</button>
           </div>
         </div>
-
         <div className="hero-scroll">
           <div className="hero-scroll-line" />
           <span>Scroll</span>
@@ -222,17 +189,11 @@ export default function HomePage({ showPage, showArtist }: Props) {
       </section>
 
       {/* ── BRAND STATEMENT ──────────────────────────────────── */}
-      <section className="brand-statement reveal">
+      <section className="brand-statement reveal section-3d">
         <div className="brand-statement-text">
-          <h2>
-            Where <em>Celebrity Access</em> Meets World-Class Travel
-          </h2>
-          <p>
-            Red Carpet Journey reimagines luxury travel by placing you alongside the world's most celebrated personalities. Not just tours — shared experiences crafted by icons, for those who seek the truly extraordinary.
-          </p>
-          <p>
-            Born from TGI Tours' 20+ years of Mediterranean and global expertise, we bring you unparalleled access to destinations and personalities that most can only dream of.
-          </p>
+          <h2>Where <em>Celebrity Access</em> Meets World-Class Travel</h2>
+          <p>Red Carpet Journey reimagines luxury travel by placing you alongside the world's most celebrated personalities. Not just tours — shared experiences crafted by icons, for those who seek the truly extraordinary.</p>
+          <p>Born from TGI Tours' 20+ years of Mediterranean and global expertise, we bring you unparalleled access to destinations and personalities that most can only dream of.</p>
           <div className="brand-stats">
             <div className="brand-stat">
               <span className="count-up" data-end="40" data-suffix="+">40+</span>
@@ -247,24 +208,24 @@ export default function HomePage({ showPage, showArtist }: Props) {
               <span>Years of Excellence</span>
             </div>
           </div>
-          <button className="btn-primary" onClick={() => showPage("about")} style={{ marginTop: 14 }}>
-            Our Story
-          </button>
+          <button className="btn-primary" onClick={() => showPage("about")} style={{ marginTop: 14 }}>Our Story</button>
         </div>
         <div className="brand-visual">
-          <img
-            src="https://picsum.photos/seed/rcj-brand/800/460"
-            alt="Luxury travel experience"
-            loading="lazy"
-          />
-          <div className="brand-badge">
-            <span className="n">20+</span>
-            <span className="l">Years of Excellence</span>
-          </div>
+          <img src="https://picsum.photos/seed/rcj-brand/800/460" alt="Luxury travel experience" loading="lazy" />
+          <div className="brand-badge"><span className="n">20+</span><span className="l">Years of Excellence</span></div>
         </div>
       </section>
 
-      {/* ── MANIFESTO STICKY SECTION (PINNED) ───────────────── */}
+      {/* ── VIDEO SCROLL — CINEMATIC JOURNEY ─────────────────── */}
+      <VideoScrollSection
+        src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+        poster="https://picsum.photos/seed/rcj-video1/1600/900"
+        lines={HOME_VIDEO_PANELS}
+        scrollHeight="320vh"
+        accentColor="var(--gold)"
+      />
+
+      {/* ── MANIFESTO STICKY SECTION ─────────────────────────── */}
       <section className="manifesto-section">
         <div className="manifesto-bg">
           <img src="https://picsum.photos/seed/rcj-manifesto/1600/900" alt="" aria-hidden />
@@ -308,21 +269,17 @@ export default function HomePage({ showPage, showArtist }: Props) {
         <div className="section-header reveal">
           <div className="section-tag"><span style={{ color: "var(--gold-light)" }}>Our Partners</span></div>
           <h2 className="section-title">Iconic <em>Hosts</em></h2>
-          <p className="section-sub">
-            Travel with celebrated personalities from music, film, cuisine, sport, and fashion.
-          </p>
+          <p className="section-sub">Travel with celebrated personalities from music, film, cuisine, sport, and fashion.</p>
         </div>
         <CelebTrack cards={[...CELEB_CARDS, ...CELEB_CARDS]} showArtist={showArtist} />
       </section>
 
       {/* ── HOW IT WORKS ─────────────────────────────────────── */}
-      <section className="how-it-works">
+      <section className="how-it-works section-3d">
         <div className="section-header reveal">
           <div className="section-tag"><span>The Process</span></div>
           <h2 className="section-title">How It <em>Works</em></h2>
-          <p className="section-sub">
-            From discovery to your first unforgettable day — we handle every detail.
-          </p>
+          <p className="section-sub">From discovery to your first unforgettable day — we handle every detail.</p>
         </div>
         <div className="steps-grid">
           <div className="step reveal">
@@ -344,7 +301,7 @@ export default function HomePage({ showPage, showArtist }: Props) {
       </section>
 
       {/* ── PRESS ────────────────────────────────────────────── */}
-      <section className="press-section reveal">
+      <section className="press-section reveal section-3d">
         <div className="press-label">As Featured In</div>
         <div className="press-logos">
           {["Condé Nast", "Vogue", "Forbes", "Time", "The Times", "Harper's"].map((p) => (
@@ -367,13 +324,7 @@ export default function HomePage({ showPage, showArtist }: Props) {
 }
 
 // ── CELEBRITY AUTO-SCROLL TRACK ─────────────────────────────
-function CelebTrack({
-  cards,
-  showArtist,
-}: {
-  cards: typeof CELEB_CARDS;
-  showArtist: (slug: ArtistSlug) => void;
-}) {
+function CelebTrack({ cards, showArtist }: { cards: typeof CELEB_CARDS; showArtist: (slug: ArtistSlug) => void; }) {
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -412,11 +363,7 @@ function CelebTrack({
       <div className="celeb-track" ref={trackRef}>
         {cards.map((c, i) => (
           <div key={i} className="celeb-card" onClick={() => showArtist(c.slug)}>
-            <img
-              src={`https://picsum.photos/seed/${c.seed}/400/350`}
-              alt={c.name}
-              loading="lazy"
-            />
+            <img src={`https://picsum.photos/seed/${c.seed}/400/350`} alt={c.name} loading="lazy" />
             <div className="celeb-card-info">
               <div className="celeb-card-name">{c.name}</div>
               <div className="celeb-card-type">{c.type}</div>

@@ -13,7 +13,8 @@ export default function Scene3D({ variant = "torus" }: { variant?: "torus" | "sp
     let cleanup = () => {};
 
     import("three").then((THREE) => {
-      let renderer: THREE.WebGLRenderer | null = null;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      let renderer: any = null;
       let animId = 0;
       let scrollY = 0;
 
@@ -34,7 +35,8 @@ export default function Scene3D({ variant = "torus" }: { variant?: "torus" | "sp
       camera.position.z = 4.5;
 
       // GEOMETRY by variant
-      let geo: THREE.BufferGeometry;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      let geo: any;
       if (variant === "torus") {
         geo = new THREE.TorusKnotGeometry(1.1, 0.32, 128, 32);
       } else if (variant === "ring") {

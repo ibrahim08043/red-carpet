@@ -4,22 +4,18 @@ import { type PageId } from "@/App";
 interface NavProps {
   currentPage: PageId;
   showPage: (id: PageId) => void;
-  isDark: boolean;
-  toggleTheme: () => void;
 }
 
-export default function Nav({ currentPage, showPage, isDark, toggleTheme }: NavProps) {
+export default function Nav({ currentPage, showPage }: NavProps) {
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     function onScroll() {
       if (!navRef.current) return;
       if (window.scrollY > 60) {
-        navRef.current.style.padding = "14px 60px";
-        navRef.current.style.boxShadow = "0 4px 32px rgba(0,0,0,0.12)";
+        navRef.current.classList.add("scrolled");
       } else {
-        navRef.current.style.padding = "22px 60px";
-        navRef.current.style.boxShadow = "none";
+        navRef.current.classList.remove("scrolled");
       }
     }
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -64,9 +60,6 @@ export default function Nav({ currentPage, showPage, isDark, toggleTheme }: NavP
         </li>
       </ul>
       <div className="nav-right">
-        {/* <button className="nav-theme-btn" onClick={toggleTheme} aria-label="Toggle theme">
-          {isDark ? "☀" : "◐"}
-        </button> */}
         <button className="nav-cta" onClick={() => showPage("contact")}>
           Inquire Now
         </button>

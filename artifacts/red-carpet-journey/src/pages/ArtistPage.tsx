@@ -1,4 +1,9 @@
+import { useEffect } from "react";
 import { type PageId, type ArtistSlug } from "@/App";
+import VideoScrollSection from "@/components/VideoScrollSection";
+import Scene3D from "@/components/Scene3D";
+import { init3DScrollEntries, gsap, ScrollTrigger } from "@/lib/gsapAnimations";
+import { applyTiltAll } from "@/lib/tilt";
 
 interface Props {
   slug: ArtistSlug;
@@ -233,7 +238,53 @@ const ARTISTS: Record<ArtistSlug, {
 
 export default function ArtistPage({ slug, goBack, showPage }: Props) {
   const artist = ARTISTS[slug];
+
+  useEffect(() => {
+    if (!artist) return;
+    const timer = setTimeout(() => {
+      init3DScrollEntries(".section-3d");
+      const cleanupTilt = applyTiltAll(".artist-highlight-item", { maxTilt: 8, scale: 1.02, glareOpacity: 0.08 });
+      const cleanupTourTilt = applyTiltAll(".artist-tours-grid .tour-list-card-top", { maxTilt: 8, scale: 1.02 });
+
+      gsap.fromTo(".artist-hero-content h1",
+        { opacity: 0, y: 60, rotateX: -14 },
+        { opacity: 1, y: 0, rotateX: 0, duration: 1.2, ease: "power3.out", delay: 0.1 }
+      );
+      gsap.fromTo(".artist-hero-stats .artist-hero-stat",
+        { opacity: 0, y: 30, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, stagger: 0.12, duration: 0.8, ease: "back.out(1.4)", delay: 0.3 }
+      );
+      gsap.fromTo(".artist-bio h2",
+        { opacity: 0, y: 40, rotateX: -10 },
+        { opacity: 1, y: 0, rotateX: 0, duration: 1.0, ease: "power3.out",
+          scrollTrigger: { trigger: ".artist-bio", start: "top 80%", once: true } }
+      );
+      gsap.fromTo(".artist-highlight-item",
+        { opacity: 0, x: -30 },
+        { opacity: 1, x: 0, stagger: 0.12, duration: 0.8, ease: "power2.out",
+          scrollTrigger: { trigger: ".artist-highlights", start: "top 80%", once: true } }
+      );
+      gsap.fromTo(".gallery-item",
+        { opacity: 0, scale: 0.95, rotateX: -8 },
+        { opacity: 1, scale: 1, rotateX: 0, stagger: 0.08, duration: 0.9, ease: "power3.out",
+          scrollTrigger: { trigger: ".artist-gallery", start: "top 80%", once: true } }
+      );
+
+      return () => { cleanupTilt(); cleanupTourTilt(); };
+    }, 200);
+
+    return () => {
+      clearTimeout(timer);
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+    };
+  }, [artist, slug]);
+
   if (!artist) return null;
+
+  const artistVideoLines = [
+    { sub: artist.cat, title: `The World of|${artist.name.split(" ")[0]}|`, body: "An intimate journey shaped by their passions, their city, their story." },
+    { sub: "Private Access", title: `Places that|Inspired a Legend|`, body: "Every location is personal — chosen because it changed everything." },
+  ];
 
   return (
     <>
@@ -241,10 +292,15 @@ export default function ArtistPage({ slug, goBack, showPage }: Props) {
         Back to Celebrity Partners
       </a>
 
-      <div className="artist-hero">
+      {/* ── ARTIST HERO with Scene3D ──────────────────────── */}
+      <div className="artist-hero" style={{ position: "relative", overflow: "hidden" }}>
         <img src={`https://picsum.photos/seed/${artist.heroSeed}/1600/520`} alt={artist.name} loading="lazy" />
         <div className="artist-hero-overlay" />
-        <div className="artist-hero-content">
+        {/* Three.js 3D ambient object in the hero */}
+        <div style={{ position: "absolute", right: 0, top: 0, width: "40%", height: "100%", opacity: 0.45, zIndex: 1 }}>
+          <Scene3D variant="torus" />
+        </div>
+        <div className="artist-hero-content" style={{ position: "relative", zIndex: 2 }}>
           <div className="artist-hero-left">
             <div className="artist-cat">{artist.cat}</div>
             <h1>{artist.name}</h1>
@@ -261,7 +317,16 @@ export default function ArtistPage({ slug, goBack, showPage }: Props) {
         </div>
       </div>
 
-      <div className="artist-body">
+      {/* ── VIDEO SCROLL ───────────────────────────── */}
+      <VideoScrollSection
+        src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+        poster={`https://picsum.photos/seed/${artist.heroSeed}-v/1600/900`}
+        lines={artistVideoLines}
+        scrollHeight="220vh"
+        accentColor="var(--red)"
+      />
+
+      <div className="artist-body section-3d">
         <div className="artist-bio">
           <h2 dangerouslySetInnerHTML={{ __html: artist.bioTitle }} />
           {artist.bio.map((p, i) => <p key={i}>{p}</p>)}
@@ -304,7 +369,7 @@ export default function ArtistPage({ slug, goBack, showPage }: Props) {
       </div>
 
       {artist.tours.length > 0 && (
-        <div className="artist-tours-section">
+        <div className="artist-tours-section section-3d">
           <h2>{artist.name.split(" ")[0]}'s <em>Active Tours</em></h2>
           <div className="artist-tours-grid">
             {artist.tours.map((tour, i) => (
@@ -314,9 +379,7 @@ export default function ArtistPage({ slug, goBack, showPage }: Props) {
                 </div>
                 <div className="tour-list-info">
                   <div className="badges">
-                    {tour.badges.map(b => (
-                      <span key={b.label} className={`badge ${b.cls}`}>{b.label}</span>
-                    ))}
+                    {tour.badges.map(b => <span key={b.label} className={`badge ${b.cls}`}>{b.label}</span>)}
                   </div>
                   <h3>{tour.title}</h3>
                   <div className="dest">{tour.dest}</div>
@@ -335,7 +398,7 @@ export default function ArtistPage({ slug, goBack, showPage }: Props) {
         </div>
       )}
 
-      <div className="artist-gallery">
+      <div className="artist-gallery section-3d">
         <h2>Journey <em>Gallery</em></h2>
         <div className="gallery-grid">
           <div className="gallery-item tall">

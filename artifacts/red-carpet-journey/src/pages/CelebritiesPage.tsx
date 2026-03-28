@@ -1,5 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { type PageId, type ArtistSlug } from "@/App";
+import VideoScrollSection from "@/components/VideoScrollSection";
+import { init3DScrollEntries, init3DCardFlipIn, gsap, ScrollTrigger } from "@/lib/gsapAnimations";
+import { applyTiltAll } from "@/lib/tilt";
 
 interface Props {
   showPage: (id: PageId) => void;
@@ -17,9 +20,43 @@ const CELEBS = [
   { slug: "amara" as ArtistSlug, seed: "rcj-c8", cat: "Influencer", name: "Isabella Cruz", tours: "2 Active Tours", desc: "Renowned wellness influencer leads transformative retreats through Bali, Costa Rica, and Morocco." },
 ];
 
+const CELEB_VIDEO_PANELS = [
+  { sub: "Our Partners", title: "The Icons Who|Guide You|", body: "Not celebrities for appearances — true hosts who share their world with you." },
+  { sub: "Authentic Access", title: "Their World.|Your Journey.|", body: "Grammy stages, Michelin kitchens, Olympic trails — all opened for you." },
+  { sub: "40+ Partners", title: "Choose Your|Extraordinary|", body: "Musicians, chefs, athletes, directors — six categories of world-class hosts." },
+];
+
 export default function CelebritiesPage({ showPage, showArtist }: Props) {
   const [activeFilter, setActiveFilter] = useState("All");
   const filters = ["All", "Musicians", "Actors", "Chefs", "Athletes", "Fashion", "Influencers"];
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      init3DScrollEntries(".section-3d");
+      init3DCardFlipIn(".celeb-profile-card");
+
+      const cleanupTilt = applyTiltAll(".celeb-profile-card", { maxTilt: 12, scale: 1.04, glareOpacity: 0.14 });
+
+      gsap.fromTo(".celebs-intro h2",
+        { opacity: 0, y: 50, rotateX: -14 },
+        { opacity: 1, y: 0, rotateX: 0, duration: 1.1, ease: "power3.out", delay: 0.15,
+          scrollTrigger: { trigger: ".celebs-intro", start: "top 80%", once: true } }
+      );
+
+      gsap.fromTo(".celebs-stat",
+        { opacity: 0, y: 30, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.8, stagger: 0.12, ease: "back.out(1.5)",
+          scrollTrigger: { trigger: ".celebs-stats", start: "top 85%", once: true } }
+      );
+
+      return () => { cleanupTilt(); };
+    }, 200);
+
+    return () => {
+      clearTimeout(timer);
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+    };
+  }, []);
 
   return (
     <>
@@ -32,7 +69,7 @@ export default function CelebritiesPage({ showPage, showArtist }: Props) {
         </div>
       </div>
 
-      <div className="celebs-intro">
+      <div className="celebs-intro section-3d">
         <div>
           <h2>Travel with the<br /><em>World's Icons</em></h2>
           <p>Our celebrity partners aren't just names on an itinerary. They are the architects of every experience — sharing their personal passions, trusted contacts, and intimate knowledge of each destination.</p>
@@ -45,7 +82,16 @@ export default function CelebritiesPage({ showPage, showArtist }: Props) {
         </div>
       </div>
 
-      <div className="celebs-filter-bar">
+      {/* ── VIDEO SCROLL ───────────────────────────── */}
+      <VideoScrollSection
+        src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4"
+        poster="https://picsum.photos/seed/rcj-celeb-video/1600/900"
+        lines={CELEB_VIDEO_PANELS}
+        scrollHeight="260vh"
+        accentColor="var(--gold)"
+      />
+
+      <div className="celebs-filter-bar section-3d">
         <span className="filter-label">Category:</span>
         {filters.map(f => (
           <button
